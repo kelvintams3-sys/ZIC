@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="zic-release" content="2026-11-02-light2-print-variant-r6">
+<meta name="zic-release" content="2026-11-02-standard-touch-summary-r7">
 <title>ZEISS Lens Navigator Stable 7</title>
 <style>
 :root{
@@ -102,6 +102,8 @@ body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,
 .why-stage{width:100%;height:260px;border:1px solid #f0f1f3;border-radius:16px;background:#fff;display:flex;align-items:center;justify-content:center;color:#9ca3af;font-size:18px;margin:8px 0 20px;text-align:center;overflow:hidden}.why-stage img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 .actions{display:flex;justify-content:flex-end;margin-top:18px;gap:12px}
 .btn{border:0;background:var(--blue);color:white;font-size:18px;font-weight:700;border-radius:14px;padding:15px 26px;cursor:pointer}
+/* Prevent tap-to-zoom throughout quotation screens, including footer and frame keypad. */
+body.summary-touch-mode{touch-action:manipulation;}
 .summary-title{color:var(--ink);font-size:34px;font-weight:750;margin-bottom:24px}
 .summary-line{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding:16px 0;font-size:20px}
 .summary-options-group{align-items:flex-start}
@@ -1389,30 +1391,6 @@ color:white;
 .isc-controls-simple{grid-template-columns:1fr!important;justify-items:center;margin-top:8px!important}
 .isc-labels-ends:before,.isc-labels-ends:after{content:none!important;display:none!important}
 
-/* Apple Pencil consultation annotations - no toolbar */
-#consultationScribbleCanvas{
-  position:fixed;
-  inset:0;
-  width:100vw;
-  height:100vh;
-  z-index:30000;
-  pointer-events:none;
-  touch-action:none;
-}
-
-
-
-/* Apple Pencil annotation layer - locked consultation behaviour */
-#applePencilAnnotationCanvas{
-  position:absolute;
-  top:0;
-  left:0;
-  width:100%;
-  height:100%;
-  pointer-events:none;
-  z-index:2147483000;
-}
-
 .coating-info-trigger{
   cursor:pointer;
   user-select:none;
@@ -1421,7 +1399,6 @@ color:white;
 </style>
 </head>
 <body>
-<canvas id="consultationScribbleCanvas" aria-hidden="true"></canvas>
 
 <div id="app"></div>
 <div id="stickyFooter"></div>
@@ -1520,7 +1497,6 @@ function dataUriToUint8Array(dataUri){
 
 
 async function openPdfInsert(title, pdfDataUri, collectionMeta){
-  clearConsultationScribbles();
   const overlay = document.getElementById("pdfInsert");
   const pagesEl = document.getElementById("pdfInsertPages");
   const viewer = document.getElementById("pdfInsertViewer");
@@ -1592,7 +1568,6 @@ async function openPdfInsert(title, pdfDataUri, collectionMeta){
 }
 
 function closePdfInsert(){
-  clearConsultationScribbles();
   currentPdfRenderToken++;
   currentPdfCollection = null;
   currentPdfCollectionIndex = 0;
@@ -1733,7 +1708,6 @@ function setupPdfCollectionSwipe(){
   }
 
   viewer.addEventListener("pointerdown", function(event){
-    if(event.pointerType === "pen") return;
     startSwipe(event.clientX, event.clientY);
   }, {passive:true});
 
@@ -2232,180 +2206,8 @@ document.addEventListener("click", function(event){
 }, true);
 
 
-/* Apple Pencil / stylus annotation layer
-   - Pen tap passes through and selects normally.
-   - Pen drag draws simple consultation scribbles.
-   - Finger interaction remains normal.
-   - Two-finger tap clears all scribbles.
-   - Screen/PDF changes call clearConsultationScribbles(). */
-const scribbleState = {
-  canvas:null,
-  ctx:null,
-  dpr:1,
-  active:false,
-  drawing:false,
-  pointerId:null,
-  startX:0,
-  startY:0,
-  lastX:0,
-  lastY:0,
-  moved:false,
-  suppressClickUntil:0,
-  touchTimes:new Map()
-};
-
-function setupConsultationScribbles(){
-  const canvas = document.getElementById("consultationScribbleCanvas");
-  if(!canvas || canvas.__scribbleReady) return;
-  canvas.__scribbleReady = true;
-  scribbleState.canvas = canvas;
-  scribbleState.ctx = canvas.getContext("2d");
-  resizeConsultationScribbleCanvas();
-  window.addEventListener("resize", resizeConsultationScribbleCanvas, {passive:true});
-  window.addEventListener("orientationchange", () => setTimeout(resizeConsultationScribbleCanvas, 250), {passive:true});
-
-  document.addEventListener("pointerdown", handleScribblePointerDown, true);
-  document.addEventListener("pointermove", handleScribblePointerMove, true);
-  document.addEventListener("pointerup", handleScribblePointerUp, true);
-  document.addEventListener("pointercancel", handleScribblePointerUp, true);
-  document.addEventListener("click", handleScribbleClickCapture, true);
-  document.addEventListener("touchstart", handleScribbleTouchStart, {capture:true, passive:true});
-  document.addEventListener("touchend", handleScribbleTouchEnd, {capture:true, passive:true});
-  document.addEventListener("touchcancel", handleScribbleTouchEnd, {capture:true, passive:true});
-}
-
-function resizeConsultationScribbleCanvas(){
-  const canvas = scribbleState.canvas || document.getElementById("consultationScribbleCanvas");
-  if(!canvas) return;
-  const old = document.createElement("canvas");
-  old.width = canvas.width;
-  old.height = canvas.height;
-  const oldCtx = old.getContext("2d");
-  if(canvas.width && canvas.height) oldCtx.drawImage(canvas,0,0);
-
-  const dpr = Math.max(1, window.devicePixelRatio || 1);
-  scribbleState.dpr = dpr;
-  canvas.width = Math.round(window.innerWidth * dpr);
-  canvas.height = Math.round(window.innerHeight * dpr);
-  canvas.style.width = window.innerWidth + "px";
-  canvas.style.height = window.innerHeight + "px";
-  const ctx = canvas.getContext("2d");
-  scribbleState.ctx = ctx;
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  ctx.lineCap = "round";
-  ctx.lineJoin = "round";
-  ctx.strokeStyle = "#0b5bd3";
-  ctx.lineWidth = 3.2;
-  if(old.width && old.height){
-    ctx.drawImage(old,0,0,old.width/dpr,old.height/dpr);
-  }
-}
-
-function clearConsultationScribbles(){
-  const canvas = scribbleState.canvas || document.getElementById("consultationScribbleCanvas");
-  const ctx = scribbleState.ctx || (canvas ? canvas.getContext("2d") : null);
-  if(!canvas || !ctx) return;
-  ctx.save();
-  ctx.setTransform(1,0,0,1,0,0);
-  ctx.clearRect(0,0,canvas.width,canvas.height);
-  ctx.restore();
-  ctx.setTransform(scribbleState.dpr,0,0,scribbleState.dpr,0,0);
-  ctx.lineCap = "round";
-  ctx.lineJoin = "round";
-  ctx.strokeStyle = "#0b5bd3";
-  ctx.lineWidth = 3.2;
-}
-
-function isPenPointer(event){
-  return event && event.pointerType === "pen";
-}
-
-function handleScribblePointerDown(event){
-  if(!isPenPointer(event)) return;
-  setupConsultationScribbles();
-  scribbleState.active = true;
-  scribbleState.drawing = false;
-  scribbleState.pointerId = event.pointerId;
-  scribbleState.startX = event.clientX;
-  scribbleState.startY = event.clientY;
-  scribbleState.lastX = event.clientX;
-  scribbleState.lastY = event.clientY;
-  scribbleState.moved = false;
-}
-
-function handleScribblePointerMove(event){
-  if(!scribbleState.active || event.pointerId !== scribbleState.pointerId || !isPenPointer(event)) return;
-  const dx = event.clientX - scribbleState.startX;
-  const dy = event.clientY - scribbleState.startY;
-  const distance = Math.hypot(dx,dy);
-  if(!scribbleState.drawing && distance > 9){
-    scribbleState.drawing = true;
-    scribbleState.moved = true;
-    const ctx = scribbleState.ctx;
-    if(ctx){
-      ctx.beginPath();
-      ctx.moveTo(scribbleState.startX, scribbleState.startY);
-    }
-  }
-  if(scribbleState.drawing){
-    const ctx = scribbleState.ctx;
-    if(ctx){
-      ctx.lineTo(event.clientX, event.clientY);
-      ctx.stroke();
-    }
-    scribbleState.lastX = event.clientX;
-    scribbleState.lastY = event.clientY;
-    event.preventDefault();
-    event.stopPropagation();
-  }
-}
-
-function handleScribblePointerUp(event){
-  if(!scribbleState.active || event.pointerId !== scribbleState.pointerId || !isPenPointer(event)) return;
-  if(scribbleState.drawing || scribbleState.moved){
-    scribbleState.suppressClickUntil = Date.now() + 450;
-    event.preventDefault();
-    event.stopPropagation();
-  }
-  scribbleState.active = false;
-  scribbleState.drawing = false;
-  scribbleState.pointerId = null;
-}
-
-function handleScribbleClickCapture(event){
-  if(Date.now() < scribbleState.suppressClickUntil){
-    event.preventDefault();
-    event.stopPropagation();
-    scribbleState.suppressClickUntil = 0;
-  }
-}
-
-function handleScribbleTouchStart(event){
-  const now = Date.now();
-  for(const t of Array.from(event.changedTouches || [])){
-    scribbleState.touchTimes.set(t.identifier, now);
-  }
-  if(event.touches && event.touches.length === 2){
-    const a = event.touches[0];
-    const b = event.touches[1];
-    const ta = scribbleState.touchTimes.get(a.identifier) || now;
-    const tb = scribbleState.touchTimes.get(b.identifier) || now;
-    if(Math.abs(ta - tb) <= 250){
-      clearConsultationScribbles();
-    }
-  }
-}
-
-function handleScribbleTouchEnd(event){
-  for(const t of Array.from(event.changedTouches || [])){
-    scribbleState.touchTimes.delete(t.identifier);
-  }
-}
-
-document.addEventListener("DOMContentLoaded", setupConsultationScribbles);
-
 function app(title, body){
-  clearConsultationScribbles();
+  document.body.classList.toggle("summary-touch-mode", state.screen === "summary" || state.screen === "finalCompare");
   const isHome = state.screen === "home";
   const useWideComparison = state.screen === "compare";
   const showStickyPrice = state.screen === "detail" && !!state.product;

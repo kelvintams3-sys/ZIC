@@ -5,8 +5,8 @@
 - **Purpose:** Staff-operated ZEISS lens consultation catalogue for Maxiview Optometrist.
 - **Primary device:** 13-inch iPad Air in portrait orientation.
 - **Application type:** Static single-page web application hosted with GitHub Pages.
-- **Current package:** `ZIC_CLEARMIND_SINGLE_VISION_20261012_R5.zip`
-- **Current release marker:** `2026-10-12-clearmind-single-vision-r5`
+- **Current package:** `ZIC_STANDARD_TOUCH_SUMMARY_20261102_R7.zip`
+- **Current release marker:** `2026-11-02-standard-touch-summary-r7`
 - **Source of truth:** The working `ZIC` GitHub repository and the latest verified full ZIP package.
 
 This file documents the approved structure and behaviour of the current ZIC. It is not application code and does not affect the catalogue when placed in the repository.
@@ -133,7 +133,8 @@ Each new information PDF contains only its assigned source page and uses the mat
 - ClearMind sub-hero slide viewer.
 - i.Scription interactive demonstration and information page.
 - PhotoFusion X colour selection and index availability.
-- Apple Pencil consultation annotations.
+- Standard finger and stylus navigation, without consultation drawing or two-finger clearing.
+- Tap-to-zoom disabled on single-summary and saved-build quotation screens; ordinary scrolling retained.
 - Saved consultation builds.
 - General lens comparison and final build comparison.
 - Summary printing and Bluetooth label-print workflow.
@@ -291,3 +292,23 @@ Across the catalogue, products with images open their options from the image onl
 The final full package has 343 files. Changed existing files: `index.html`, `trigger/deploy.txt`, and `ZIC_MODULE.md`. Added files: `assets/images/cm_single_vision_pro.png`, `assets/images/cm_single_vision_individual_pro.png`, `assets/pdfs/clearmind_single_vision_page8.pdf`, and `assets/pdfs/clearmind_single_vision_individual_page2.pdf`. All 336 original assets are byte-identical to R4.
 
 Eleven automated behavioral checks passed against the final packaged HTML, covering both scripts, all series and families, image-aware name navigation, approved artwork and Details copy, exact information-page routing, unchanged comparison state and scroll, retained prescription pages, cross-series return navigation, comparison limits, three saved builds with independent totals, local asset availability, and unchanged pricing/requirements/benefit lists. The two extracted PDF pages were rendered and visually inspected. Browser automation was unavailable, so actual iPad layout, touch, Apple Pencil and Bluetooth printing were not exercised.
+
+
+## November 2, 2026 R6 Light 2 print correction
+
+Fixed the case-sensitive 3Dv print match. The catalogue product name ends in uppercase `3DV`, so the old match omitted the design and printed `Prog 1.50`. The label now prints `Prog 3Dv 1.50`, using the selected index. Progressive D, Progressive 3D and Digital 3D already printed their corresponding designs correctly and remain unchanged.
+
+The starting R5 HTML was byte-identical to the live GitHub Pages HTML retrieved during this update. Only the 3Dv matching flag and release metadata changed in the HTML. No pricing, product data, label layout, Bluetooth transport or other application behavior changed.
+
+Verification ran against the final ZIP HTML: both inline scripts compile, the old 3DV failure is reproduced against R5, and all 21 products pass 1,808 configuration comparisons covering supported indices, applicable coatings, PhotoFusion X, i.Scription, complimentary states and frame prices. These include 720 Light 2 configurations checked against both the generated native TSPL command and text label output. Every non-3Dv product's output is byte-identical to R5. Uppercase, mixed-case and lowercase 3Dv names match correctly.
+
+The full ZIP retains 343 files. Changed files: `index.html`, `trigger/deploy.txt` and `ZIC_MODULE.md`. All 340 assets are byte-identical to R5. Browser rendering and physical iPad/Bluetooth printing were not exercised; the actual generated printer commands were checked.
+
+
+## November 2, 2026 R7 standard touch and summary zoom update
+
+Removed the consultation annotation canvases, pen drawing handlers, two-finger clearing gesture and annotation reset calls. Pen input now follows the normal browser interactions, including PDF swipes, with no custom drawing interception.
+
+Single-summary and final saved-build comparison screens apply `touch-action: manipulation` to the body, including surrounding blank space, sticky totals, build chips and the frame-price keypad. This disables double-tap zoom while allowing normal scrolling and intentional pinch zoom. The rule is removed when navigating to other screens. No global viewport zoom restriction or replacement click handler is introduced.
+
+The full ZIP retains 343 files; only `index.html`, `trigger/deploy.txt` and `ZIC_MODULE.md` change. All 340 assets remain byte-identical to R6. The R6 3Dv print correction remains included. Automated verification checks both scripts, annotation removal, quotation screen touch-mode changes, summary/frame/options flows, comparison navigation and unchanged product data and printing code. Physical iPad/Bluefy touch behaviour has not been exercised.
