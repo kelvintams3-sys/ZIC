@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="zic-release" content="2026-10-12-clearmind-single-vision-r5">
+<meta name="zic-release" content="2026-11-02-light2-print-variant-r6">
 <title>ZEISS Lens Navigator Stable 7</title>
 <style>
 :root{
@@ -4039,7 +4039,7 @@ function labelTypeFamilyText(p){
 
   // Light 2 uses its own exact design codes. Preserve them exactly in print.
   if(p.series === "light"){
-    if(/Progressive\s+3Dv/i.test(name) || /\b3Dv\b/.test(name)) return "Prog 3Dv";
+    if(/Progressive\s+3Dv/i.test(name) || /\b3Dv\b/i.test(name)) return "Prog 3Dv";
     if(/Progressive\s+3D/i.test(name) || /\b3D\b/i.test(name) && state.category === "progressive") return "Prog 3D";
     if(/Progressive\s+D\b/i.test(name) || /\bD\b/.test(name) && state.category === "progressive") return "Prog D";
     if(/Digital\s+3D/i.test(name) || /\b3D\b/i.test(name) && state.category === "digital") return "Digital 3D";
