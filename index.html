@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="zic-release" content="2026-11-02-standard-touch-summary-r7">
-<title>ZEISS Lens Navigator Stable 7</title>
+<meta name="zic-release" content="2026-11-27-fair-comparison-r12">
+<title>ZEISS Lens Navigator R10</title>
 <style>
 :root{
   --bg:#F7F9FC; --card:#fff; --ink:#071b52; --text:#111827;
@@ -150,7 +150,7 @@ body.summary-touch-mode{touch-action:manipulation;}
 .compare-bar-title{color:var(--ink);font-size:18px;font-weight:750}
 .compare-bar-main{min-width:0;flex:1}
 .compare-bar-sub{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
-.compare-summary-chip{cursor:default;pointer-events:none}
+.compare-summary-chip{cursor:pointer;pointer-events:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;font-family:inherit}.compare-summary-chip:focus-visible{outline:2px solid var(--ios);outline-offset:2px}.compare-summary-chip.holding{opacity:.65}
 .compare-bar-actions{display:flex;gap:10px;flex:0 0 auto}
 .category-hidden-note{color:var(--muted);font-size:16px;margin:0 0 16px;text-align:center}
 .compare-grid{display:grid;grid-template-columns:repeat(var(--compare-count,3),minmax(0,1fr));gap:14px}
@@ -1396,6 +1396,40 @@ color:white;
   user-select:none;
   -webkit-user-select:none;
 }
+
+.fair-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-bottom:16px;color:var(--ink)}
+.fair-panel-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.fair-panel-top>button:first-child{margin-right:auto;font-weight:750}
+.fair-link{border:1px solid #d7e3f3;background:#fff;border-radius:8px;padding:9px 10px;color:var(--ios);font:inherit;font-size:14px;cursor:pointer;touch-action:manipulation;white-space:normal}
+.fair-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px;margin-top:12px}.fair-fields label{font-size:13px;color:var(--muted);display:grid;gap:5px;min-width:0}.fair-fields select{width:100%;min-width:0;border:1px solid #d7e3f3;border-radius:8px;background:#f7f9fc;color:var(--ink);font:inherit;font-size:16px;padding:9px 6px}.fair-compact{font-size:14px;margin-top:8px;color:var(--muted)}
+.fair-quote{font-size:14px;line-height:1.4;margin:14px 0 8px;color:var(--ink);overflow-wrap:anywhere}.fair-quote-mode{font-weight:700;color:var(--muted);font-size:12px;margin-bottom:6px}.fair-price-row{display:flex;justify-content:space-between;gap:5px;margin-top:5px;flex-wrap:wrap}.fair-total{background:#e8f2fc;border-radius:9px;padding:9px;margin-top:8px;font-size:12px}.fair-total strong{display:block;font-size:clamp(16px,2vw,24px)}.fair-quote .fair-link{margin-top:6px;width:100%}.fair-warning{background:#fff7e5;color:#754c00;padding:8px;border-radius:8px;font-size:14px;margin-top:8px}.save-build-panel summary{cursor:pointer;font-weight:650;color:var(--ink)}
+
+.fair-heading{font-size:22px;color:var(--ink);margin:0 0 12px}.fair-sticky{display:none}.frame-pad-overlay{z-index:10020}.fair-settings-overlay{position:fixed;inset:0;background:rgba(0,0,0,.24);display:flex;justify-content:center;align-items:flex-start;padding:50px 18px;z-index:10010}.fair-settings-sheet{width:min(800px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:18px;padding:16px}.fair-settings-sheet>.fair-link{display:block;margin:0 0 10px auto}
+@media(min-width:901px){.fair-sticky{display:grid;position:sticky;top:0;z-index:30;grid-template-columns:repeat(var(--compare-count),minmax(0,1fr));gap:14px;background:var(--bg);padding:6px 0}.fair-sticky-cell{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;text-align:center;padding:10px 6px;border:1px solid #d7e3f3;border-radius:12px;background:#fff;color:var(--ink);font-size:clamp(13px,1.5vw,20px);font-weight:750;min-width:0;overflow-wrap:anywhere}.fair-sticky-settings{padding:4px 7px;font-size:16px}.fair-sticky+.compare-grid .compare-name{display:none}.compare-layout.screen-shell{animation:none}.fair-sticky+.compare-grid{align-items:stretch}}
+
+.compare-layout.screen-shell{animation:none}.save-build-panel[open]{display:block}.save-build-panel[open] .save-build-copy{margin:12px 0}
+
+.compare-layout .compare-bar{bottom:86px;z-index:20}.compare-layout.has-build-strip .compare-bar{bottom:132px}.compare-layout:not(.has-build-strip){padding-bottom:96px}.compare-layout.has-build-strip{padding-bottom:144px}
+
+.fair-overlay-title{margin-right:auto}.fair-sticky-cell{flex-direction:column;flex-wrap:nowrap;justify-content:space-between}.fair-sticky-actions{display:flex;align-items:center;justify-content:center;gap:4px;min-height:30px}.fair-sticky-actions .range-icon{margin:0}
+
+/* R11: discreet consultation reset and isolated comparison reorder controls */
+.consultation-reset-row{display:flex;justify-content:flex-end;margin-bottom:0;height:40px;align-items:center}
+.consultation-reset{border:0;background:transparent;color:#788493;display:grid;place-items:center;width:44px;height:44px;border-radius:8px;cursor:pointer;touch-action:manipulation}
+.consultation-reset:hover,.consultation-reset:focus-visible{background:#e8edf3;color:#12386a}
+.reorder-handle{border:0;background:transparent;color:#8292a6;width:36px;height:32px;display:inline-grid;place-items:center;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:6px;padding:0;flex:none}
+.reorder-handle:focus-visible{outline:2px solid #1766aa}.reorder-handle:active{cursor:grabbing}
+.reorder-source{opacity:.55}.reorder-target{outline:2px solid #1766aa;outline-offset:-2px}.reorder-ghost{position:fixed;z-index:10030;pointer-events:none;background:#fff;color:#12386a;box-shadow:0 4px 16px #0003;border:1px solid #a8b9cd;border-radius:8px;padding:10px 14px;font-size:14px;max-width:220px;transform:translate(12px,12px)}
+.compare-name .reorder-handle{margin-left:4px}@media(min-width:901px){.compare-name .reorder-handle{display:none}}
+
+/* R12: compact consultation utilities, separate from individual lens headings. */
+.fair-frame-utility{display:flex;align-items:center;gap:7px;margin-left:auto;font-size:14px;color:var(--muted);white-space:nowrap}
+.fair-frame-value,.fair-frame-clear,.fair-settings-utility{border:0;background:transparent;cursor:pointer;touch-action:manipulation;font:inherit;border-radius:8px;min-height:44px}
+.fair-frame-value{color:var(--ios);font-weight:650;padding:0 8px;min-width:44px}.fair-frame-clear{color:#788493;font-size:12px;padding:0 7px;min-width:44px}
+.fair-settings-utility{color:#788493;width:44px;height:44px;display:grid;place-items:center;padding:0}
+.fair-frame-value:hover,.fair-frame-clear:hover,.fair-settings-utility:hover,.fair-settings-utility:focus-visible{background:#e8edf3}
+.fair-sticky-toolbar{grid-column:1/-1;display:flex;justify-content:flex-end;align-items:center;height:36px}
+.fair-sticky-toolbar .fair-settings-utility{height:36px;min-height:36px;width:44px}
+@media(min-width:901px){.fair-sticky{row-gap:4px}}
 </style>
 </head>
 <body>
@@ -2709,7 +2743,7 @@ function activateBuild(uid){
   state.coating = b.coating;
   state.options = JSON.parse(JSON.stringify(b.options || {}));
   state.complimentaryOptions = JSON.parse(JSON.stringify(b.complimentaryOptions || {}));
-  framePrice = b.framePrice == null ? null : b.framePrice;
+  // The current consultation owns the frame price; saved builds cannot restore it.
   comparisonDetailReturn = null;
   return true;
 }
@@ -2828,11 +2862,12 @@ function crossfadeFinalCompare(buildIds){
 }
 
 function renderHome(){
+  if(state.screen==="detail"||state.screen==="summary") captureFairDetail();
   state.screen = "home";
   state.series = null;
   state.category = null;
   comparisonDetailReturn = null;
-  const body = `<div class="home-hero-list">${HOME_SERIES_ORDER.map(id => `
+  const body = `<div class="consultation-reset-row"><button type="button" class="consultation-reset" onclick="requestNewConsultation()" aria-label="New consultation" title="New consultation"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 1 3 6.7M3 12V5m0 7h7"/></svg></button></div><div class="home-hero-list">${HOME_SERIES_ORDER.map(id => `
     <div id="main-hero-${id}" class="hero-card main-hero" ${hasSeriesIntro(id) ? `data-series-intro="${id}"` : ""} data-main-hero-series="${id}" onclick="handleHeroCardClick(event,'${id}')" ondblclick="openSeriesIntroDirect(event,'${id}')" onpointerdown="startHeroLongPress(event,'${id}')" onpointerup="endHeroLongPress(event)" onpointercancel="endHeroLongPress(event)" onpointerleave="endHeroLongPress(event)" oncontextmenu="event.preventDefault()" aria-label="${SERIES_NAMES[id]}">
       <img draggable="false" src="${HERO_IMAGES[id]}" alt="${SERIES_NAMES[id]}">
     </div>
@@ -2877,6 +2912,7 @@ function productDesignHeader(p){
 function prepareComparisonType(category){
   if(compareState.type && compareState.type !== category && compareState.items.length){
     if(!window.confirm(`Start a ${categoryNames[category]} comparison? This will clear your ${categoryNames[compareState.type]} selections.`)) return false;
+    compareState.items.forEach(forgetComparedLens);
     compareState = {type:null,items:[]};
   }
   return true;
@@ -2905,8 +2941,7 @@ function toggleCompare(event, productId, category){
   if(!prepareComparisonType(category)) return;
 
   if(compareState.items.includes(productId)){
-    compareState.items = compareState.items.filter(id => id !== productId);
-    if(compareState.items.length === 0) compareState.type = null;
+    removeComparedLens(productId);
   } else {
     if(compareState.items.length >= MAX_GENERAL_COMPARISONS){ showBuildToast('Select up to five lenses'); return; }
     if(!compareState.type) compareState.type = category;
@@ -2916,7 +2951,37 @@ function toggleCompare(event, productId, category){
   refreshComparisonScreen();
 }
 
+// R12: removing a selection discards only that lens's temporary override and manual order.
+function forgetComparedLens(id){
+  delete fairOverrides[id];
+  for(const [key,ids] of fairOrders) if(key.startsWith('selected:')) fairOrders.set(key,ids.filter(x=>x!==id));
+}
+function removeComparedLens(id){
+  if(!compareState.items.includes(id)) return;
+  forgetComparedLens(id);
+  compareState.items=compareState.items.filter(x=>x!==id);
+  if(!compareState.items.length) compareState.type=null;
+}
+let chipHold=null;
+function cancelChipHold(e){
+  if(!chipHold || (e && e.pointerId!==chipHold.pointer)) return;
+  clearTimeout(chipHold.timer);chipHold.el.classList.remove('holding');chipHold=null;
+}
+function beginChipHold(e){
+  if(!e.isPrimary||e.button!==0)return;
+  cancelChipHold();const el=e.currentTarget,id=el.dataset.compareId;
+  chipHold={el,pointer:e.pointerId,x:e.clientX,y:e.clientY,timer:setTimeout(()=>{
+    if(!el.isConnected){cancelChipHold();return;}
+    cancelChipHold();removeComparedLens(id);
+    if(state.screen==='compare') {const y=window.scrollY;refreshComparisonScreen();window.scrollTo(0,y);requestAnimationFrame(()=>window.scrollTo(0,y));}
+    else refreshComparisonScreen();
+  },1000)};
+  el.classList.add('holding');el.setPointerCapture(e.pointerId);
+}
+function moveChipHold(e){if(chipHold&&e.pointerId===chipHold.pointer&&Math.hypot(e.clientX-chipHold.x,e.clientY-chipHold.y)>9)cancelChipHold(e);}
+function chipRemoveKey(e){if(e.key!=='Delete'&&e.key!=='Backspace')return;e.preventDefault();removeComparedLens(e.currentTarget.dataset.compareId);refreshComparisonScreen();}
 function clearCompare(){
+  compareState.items.forEach(forgetComparedLens);
   compareState.type = null;
   compareState.items = [];
   if(comparisonView.mode === "selected") comparisonView = {mode:"family",series:state.series,category:state.category};
@@ -2930,7 +2995,7 @@ function compareBar(){
     const label = p
       ? [buildSeriesCode(p), buildTypeCode(compareState.type), buildDesignCode(p, compareState.type)].filter(Boolean).join(" ")
       : id;
-    return `<span class="build-chip selected compare-summary-chip">${label}</span>`;
+    return `<button type="button" class="build-chip selected compare-summary-chip" data-compare-id="${id}" aria-label="${label}; long press or press Delete to remove" title="Hold to remove" onpointerdown="beginChipHold(event)" onpointermove="moveChipHold(event)" onpointerup="cancelChipHold(event)" onpointercancel="cancelChipHold(event)" onlostpointercapture="cancelChipHold(event)" oncontextmenu="event.preventDefault()" onkeydown="chipRemoveKey(event)">${label}</button>`;
   }).join("");
   const canCompare = compareState.items.length >= 2;
   return `
@@ -2950,7 +3015,7 @@ function compareBar(){
 
 function alignCompareSections(){
   requestAnimationFrame(() => {
-    const groups = [".compare-why-body"];
+    const groups = [".compare-name", ".compare-tag", ".fair-quote", ".compare-why-body"];
     groups.forEach(selector => {
       const els = Array.from(document.querySelectorAll(selector));
       if(!els.length) return;
@@ -2977,25 +3042,133 @@ function renderCompareSelected(){
   renderComparison();
 }
 
+// Shared selections are separate from detail state; pricing always calls the R7 engine.
+let fairConfig = null, fairOverrides = {}, fairExpanded = true, fairProducts = [];
+const fairClone = x => JSON.parse(JSON.stringify(x));
+function fairDefault(p){ return {index:p.defaultIndex || '1.50',coating:p.defaultCoating || 'platinum',photo:false,photoColour:'',iscription:false}; }
+function fairSupported(p,c){
+  if(!c || !c.index || !c.coating) return false;
+  if(c.photo && c.photoColour && !isPhotoFusionColourAvailable(c.photoColour,c.index)) return false;
+  if(p.priceMode === 'matrix'){
+    const t = c.photo ? p.photoFusionPrices : p.prices;
+    // Light's existing total() also requires clear base / coating prices.
+    return Number.isFinite(t?.[c.coating]?.[c.index]) && (p.series !== 'light' || Number.isFinite(p.prices?.[c.coating]?.[c.index]));
+  }
+  return ['platinum','gold'].includes(c.coating) && Number.isFinite(p.indices?.[c.index]);
+}
+function fairApply(p,c,comp={}){
+  state.index=c.index; state.coating=c.coating;
+  state.options={goldCoating:c.coating==='gold' && p.priceMode!=='matrix',photo:!!c.photo,photoColour:c.photo?c.photoColour||'':'',iscription:!!c.iscription};
+  state.complimentaryOptions=fairClone(comp);
+}
+function fairCurrent(p){return {index:state.index,coating:p.priceMode==='matrix'?state.coating:(state.options.goldCoating?'gold':'platinum'),photo:!!state.options.photo,photoColour:state.options.photo?state.options.photoColour||'':'',iscription:!!state.options.iscription};}
+function fairEffective(p){return fairOverrides[p.id]?.config || fairConfig;}
+function fairQuote(p){
+  const c=fairEffective(p); if(!fairSupported(p,c)) return null;
+  const old=state;
+  try {state={...old,product:p.id,series:p.series};fairApply(p,c,fairOverrides[p.id]?.comp || {});return {lens:total(),grand:summaryGrandTotal(),lines:currentPriceLines(p)};}
+  finally {state=old;}
+}
+function fairLinked(){return fairProducts.filter(p=>!fairOverrides[p.id]);}
+function fairCandidates(key,values){return values.filter(v=>fairLinked().every(p=>fairSupported(p,{...fairConfig,[key]:v})));}
+function fairSelect(key,label,values){
+  const allowed=fairCandidates(key,values.map(v=>v[0])); const current=String(fairConfig[key]);
+  return `<label>${label}<select onchange="setFairValue('${key}',this.value)">${!allowed.map(String).includes(current)?`<option selected disabled>${current || 'Choose'} — not matched</option>`:''}${values.filter(v=>allowed.includes(v[0])).map(([v,t])=>`<option value="${v}" ${String(v)===current?'selected':''}>${t}</option>`).join('')}</select></label>`;
+}
+function setFairValue(key,value){
+  if(['photo','iscription'].includes(key)) value=value==='true';
+  const next={...fairConfig,[key]:value}; if(key==='photo'&&!value) next.photoColour='';
+  if(!fairLinked().every(p=>fairSupported(p,next))){showBuildToast('This setting is not available for all linked lenses.');return;}
+  fairConfig=next;refreshFairComparison();
+}
+function fairChooseCommon(){
+  // Explicit recovery action; never silently substitute a configuration.
+  const linked=fairLinked();
+  for(const index of ['1.50','1.60','1.67','1.74']) for(const coating of ['platinum','chrome','gold']){
+    const c={...fairConfig,index,coating,photo:false,photoColour:''};
+    if(linked.every(p=>fairSupported(p,c))){if(window.confirm('Use common clear configuration: '+index+' / '+coating+'?')){fairConfig=c;refreshFairComparison();}return;}
+  }
+  showBuildToast('No common configuration. Customise individual lenses.');
+}
+function openFairSettings(){
+  const existing=document.getElementById('fairSettingsOverlay');if(existing)return;
+  const overlay=document.createElement('div');overlay.id='fairSettingsOverlay';overlay.className='fair-settings-overlay';
+  overlay.innerHTML=`<div class="fair-settings-sheet" role="dialog" aria-modal="true" aria-label="Shared configuration"><button class="fair-link" onclick="closeFairSettings()">Done</button><div id="fairSettingsContent">${fairPanel(true,true)}</div></div>`;
+  overlay.onclick=e=>{if(e.target===overlay)closeFairSettings();};document.body.appendChild(overlay);
+}
+function closeFairSettings(){document.getElementById('fairSettingsOverlay')?.remove();}
+function fairTogglePanel(){fairExpanded=!fairExpanded;refreshFairComparison();}
+function refreshFairComparison(){const y=window.scrollY;renderComparison();const content=document.getElementById('fairSettingsContent');if(content)content.innerHTML=fairPanel(true,true);window.scrollTo(0,y);requestAnimationFrame(()=>window.scrollTo(0,y));}
+function fairCustom(id){
+  const p=findProduct(id); if(!p) return;
+  if(fairOverrides[id]){delete fairOverrides[id];refreshFairComparison();return;}
+  const c=fairSupported(p,fairConfig)?fairConfig:fairDefault(p);
+  if(!fairSupported(p,fairConfig)&&!window.confirm('Shared settings are unavailable. Start this custom lens with its default configuration?')) return;
+  fairOverrides[id]={config:fairClone(c),comp:{}};
+  openProductFromComparison(id);
+}
+function fairPanel(expanded=fairExpanded,inOverlay=false){
+  const c=fairConfig, missing=fairLinked().filter(p=>!fairSupported(p,c));
+  const values=['1.50','1.60','1.67','1.74'].map(x=>[x,x]);
+  return `<section class="fair-panel"><div class="fair-panel-top">${inOverlay?'<strong class="fair-overlay-title">Shared configuration</strong>':`<button class="fair-link" onclick="fairTogglePanel()" aria-expanded="${expanded}">Shared configuration ${expanded?'▴':'▾'}</button>`}<div class="fair-frame-utility"><span>Frame</span><button type="button" class="fair-frame-value" onclick="openFramePad(event)" aria-label="${framePrice?'Change frame price '+money(framePrice):'Add frame price'}">${framePrice?money(framePrice):'+ Add'}</button>${framePrice?'<button type="button" class="fair-frame-clear" onclick="clearFramePrice(event)" aria-label="Clear frame price" title="Clear frame price">Clear</button>':''}</div></div>
+  ${expanded?`<div class="fair-fields">${fairSelect('index','Index',values)}${fairSelect('coating','Coating',Object.entries(coatingNames))}${fairSelect('photo','Lens option',[[false,'Clear'],[true,'PhotoFusion X']])}${c.photo?fairSelect('photoColour','Colour',[['','Choose colour'],...availablePhotoFusionColours(c.index).map(x=>[x.key,x.label])]):''}${fairSelect('iscription','i.Scription',[[false,'No'],[true,'Yes']])}</div>`:`<div class="fair-compact">${c.index} · ${coatingNames[c.coating]||c.coating} · ${c.photo?'PhotoFusion X '+c.photoColour:'Clear'}${c.iscription?' · i.Scription':''}</div>`}
+  ${missing.length?`<div class="fair-warning">Shared configuration unavailable for ${missing.map(p=>p.name).join(', ')}. Choose compatible settings or customise that lens. <button class="fair-link" onclick="fairChooseCommon()">Choose common clear settings</button></div>`:''}</section>`;
+}
+function fairCardPrice(p){
+  const c=fairEffective(p),q=fairQuote(p), custom=!!fairOverrides[p.id];
+  return `<div class="fair-quote"><div class="fair-quote-mode">${custom?'Custom configuration':'Shared configuration'}</div>${q?`<div>${c.index} · ${coatingNames[c.coating]}</div><div>${c.photo?'PhotoFusion X '+c.photoColour:'Clear'}${c.iscription?' · i.Scription':''}</div>${custom?Object.entries(fairOverrides[p.id].comp||{}).filter(([k,v])=>v&&((k==='photo'&&c.photo)||(k==='iscription'&&c.iscription))).map(([k])=>`<div>${k==='photo'?'PhotoFusion X':'i.Scription'}: Complimentary</div>`).join(''):''}<div class="fair-price-row"><span>Lens</span><b>${money(q.lens)}</b></div><div class="fair-price-row"><span>Frame</span><b>${framePrice?money(framePrice):'—'}</b></div><div class="fair-total">Grand total <strong>${money(q.grand)}</strong></div>`:'<div class="fair-warning">Configuration unavailable</div>'}<button class="fair-link" onclick="fairCustom('${p.id}')">${custom?'Link to shared':'Customise'}</button></div>`;
+}
+function captureFairDetail(){
+  if(!comparisonDetailReturn||!state.product) return;
+  const p=selectedProduct(),c=fairCurrent(p),comp=fairClone(state.complimentaryOptions||{});
+  if(fairOverrides[p.id] || JSON.stringify(c)!==JSON.stringify(fairConfig) || Object.values(comp).some(Boolean)) fairOverrides[p.id]={config:c,comp};
+}
+
+// R11: order is presentation state, keyed by comparison context; product IDs own configurations.
+let fairOrders = new Map(), fairDrag = null;
+function fairOrderKey(){return comparisonView.mode==='family' ? 'family:'+state.series+':'+state.category : 'selected:'+compareState.type;}
+function fairOrdered(products){const previous=fairOrders.get(fairOrderKey())||[];const byId=new Map(products.map(p=>[p.id,p]));return [...previous.filter(id=>byId.has(id)).map(id=>byId.get(id)),...products.filter(p=>!previous.includes(p.id))];}
+function reorderFair(from,to){
+  const ids=fairProducts.map(p=>p.id), a=ids.indexOf(from), b=ids.indexOf(to);
+  if(a<0||b<0||a===b)return;
+  ids.splice(a,1);ids.splice(b,0,from);fairOrders.set(fairOrderKey(),ids);refreshFairComparison();
+}
+function fairHandle(p){return `<button type="button" class="reorder-handle" data-reorder-id="${p.id}" aria-label="Reorder ${p.name}; use left or right arrow keys" title="Drag to reorder" onpointerdown="beginFairDrag(event)" onpointermove="moveFairDrag(event)" onpointerup="endFairDrag(event,true)" onpointercancel="endFairDrag(event,false)" onlostpointercapture="endFairDrag(event,false)" onkeydown="fairReorderKey(event)" oncontextmenu="event.preventDefault()"><svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><circle cx="4" cy="6" r="1.4"/><circle cx="9" cy="6" r="1.4"/><circle cx="14" cy="6" r="1.4"/><circle cx="4" cy="12" r="1.4"/><circle cx="9" cy="12" r="1.4"/><circle cx="14" cy="12" r="1.4"/></svg></button>`;}
+function fairReorderKey(e){if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const id=e.currentTarget.dataset.reorderId,i=fairProducts.findIndex(p=>p.id===id),p=fairProducts[i+(e.key==='ArrowLeft'?-1:1)];if(p){reorderFair(id,p.id);Array.from(document.querySelectorAll('.reorder-handle')).find(el=>el.dataset.reorderId===id&&el.offsetWidth)?.focus({preventScroll:true});}}
+function beginFairDrag(e){if(!e.isPrimary||e.button!==0||fairDrag)return;const handle=e.currentTarget,source=handle.closest('[data-fair-column]');if(!source)return;e.preventDefault();handle.setPointerCapture(e.pointerId);fairDrag={handle,source,id:handle.dataset.reorderId,pointer:e.pointerId,x:e.clientX,y:e.clientY,active:false,target:null,ghost:null};}
+function moveFairDrag(e){const d=fairDrag;if(!d||e.pointerId!==d.pointer)return;if(!d.active){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<7)return;d.active=true;d.source.classList.add('reorder-source');d.ghost=document.createElement('div');d.ghost.className='reorder-ghost';d.ghost.textContent=findProduct(d.id).name;document.body.appendChild(d.ghost);}e.preventDefault();d.ghost.style.left=e.clientX+'px';d.ghost.style.top=e.clientY+'px';const group=d.source.parentElement;const cells=[...group.children].filter(el=>el.dataset.fairColumn);const hit=cells.find(el=>{const r=el.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&(group.classList.contains('fair-sticky')||e.clientY>=r.top&&e.clientY<=r.bottom);});if(d.target!==hit){d.target?.classList.remove('reorder-target');d.target=hit;if(hit!==d.source)hit?.classList.add('reorder-target');}}
+function endFairDrag(e,commit){const d=fairDrag;if(!d||e.pointerId!==d.pointer)return;fairDrag=null;d.source.classList.remove('reorder-source');d.target?.classList.remove('reorder-target');d.ghost?.remove();if(d.handle.hasPointerCapture(e.pointerId))d.handle.releasePointerCapture(e.pointerId);if(commit&&d.active&&d.target)reorderFair(d.id,d.target.dataset.fairColumn);}
+
 function renderComparison(){
   const family = comparisonView.mode === "family";
   const category = family ? comparisonView.category : compareState.type;
   if(!category || !state.series){ renderHome(); return; }
   state.screen = "compare";
   state.category = category;
-  const selected = family
+  const selected = fairOrdered(family
     ? (seriesData()[category] || [])
-    : compareState.items.map(id => findProduct(id)).filter(Boolean).slice(0,MAX_GENERAL_COMPARISONS);
+    : compareState.items.map(id => findProduct(id)).filter(Boolean).slice(0,MAX_GENERAL_COMPARISONS));
   if(!selected.length){ renderCategories(); return; }
+  fairProducts=selected;
+  if(!fairConfig){
+    fairConfig=fairDefault(selected[0]);
+    if(!selected.every(p=>fairSupported(p,fairConfig))){
+      // First use only: choose an initial common combination if one exists.
+      outer: for(const index of ['1.50','1.60','1.67','1.74']) for(const coating of ['platinum','chrome','gold']){
+        const c={...fairConfig,index,coating};if(selected.every(p=>fairSupported(p,c))){fairConfig=c;break outer;}
+      }
+    }
+  }
   const singleProduct = selected.length === 1;
+  const stickyNames = singleProduct ? '' : `<div class="fair-sticky" style="--compare-count:${selected.length}"><div class="fair-sticky-toolbar"><button type="button" class="fair-settings-utility" onclick="openFairSettings()" aria-label="Open shared configuration" title="Shared configuration"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/><path d="M10 3h4l.6 2.3 1.5.9 2.3-.7 2 3.5-1.7 1.6v1.8l1.7 1.6-2 3.5-2.3-.7-1.5.9L14 21h-4l-.6-2.3-1.5-.9-2.3.7-2-3.5 1.7-1.6v-1.8L3.6 9l2-3.5 2.3.7 1.5-.9z"/></svg></button></div>${selected.map(p=>`<div class="fair-sticky-cell" data-fair-column="${p.id}"><div>${p.image?p.name:`<button class="compare-name-link" onclick="openProductFromComparison('${p.id}')">${p.name}</button>`}</div><div class="fair-sticky-actions">${fairHandle(p)}${productInfoIconHtml(p)}</div></div>`).join('')}</div>`;
   const cards = selected.map(p => `
-    <div class="compare-card">
+    <div class="compare-card" data-fair-column="${p.id}">
       ${singleProduct ? '<div class="compare-single-main">' : ''}
-      <div class="compare-name">${p.image ? p.name : `<button type="button" class="compare-name-link" onclick="openProductFromComparison('${p.id}')">${p.name}</button>`}${productInfoIconHtml(p)}</div>
+      <div class="compare-name">${p.image ? p.name : `<button type="button" class="compare-name-link" onclick="openProductFromComparison('${p.id}')">${p.name}</button>`}${productInfoIconHtml(p)}${singleProduct?'':fairHandle(p)}</div>
       <div class="compare-stars">${comfortStars(p.id)}</div>
       <div class="compare-tag">${p.tag}</div>
       ${p.image ? `<div class="compare-image-stage compare-image-link" role="button" tabindex="0" aria-label="Open ${p.name} menu" onclick="openProductFromComparison('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductFromComparison('${p.id}')}"><img src="${p.image}" alt="${p.name}"></div>` : ``}
-      <div class="compare-price">From ${money(fromPrice(p))}</div>
+      ${fairCardPrice(p)}
       ${compareCheckbox(p, category)}
       ${singleProduct ? '</div><div class="compare-single-info">' : ''}
       <div class="compare-section-title">Why this lens</div>
@@ -3005,7 +3178,7 @@ function renderComparison(){
       ${singleProduct ? '</div>' : ''}
     </div>
   `).join("");
-  app(`${family ? SERIES_NAMES[state.series] + " · " : "Compare "}${categoryNames[category]}`, heroBanner() + `<div class="compare-grid${singleProduct ? ' compare-single' : ''}" style="--compare-count:${selected.length}">${cards}</div>${compareBar()}`);
+  app(`${family ? SERIES_NAMES[state.series] + " · " : "Compare "}${categoryNames[category]}`, heroBanner() + `<h2 class="fair-heading">${categoryNames[category]} Comparison</h2>` + fairPanel() + stickyNames + `<div class="compare-grid${singleProduct ? ' compare-single' : ''}" style="--compare-count:${selected.length}">${cards}</div>${compareBar()}`);
   if(!singleProduct) alignCompareSections();
 }
 
@@ -3035,6 +3208,7 @@ function openProduct(id, fromComparison=false){
   const p = findProduct(id);
   if(!p) return;
   if(fromComparison){
+    if(!fairSupported(p,fairEffective(p))){showBuildToast('Choose compatible settings or customise this lens first.');return;}
     comparisonDetailReturn = {
       view: {...comparisonView},
       series: state.series,
@@ -3052,6 +3226,9 @@ function openProduct(id, fromComparison=false){
   state.coating = p.defaultCoating || "platinum";
   state.options = {};
   state.complimentaryOptions = {};
+  if(fromComparison){fairApply(p,fairEffective(p),fairOverrides[p.id]?.comp||{});}
+  photoColourOpen=!!state.options.photo&&!state.options.photoColour;
+  summaryPhotoColourOpen=false;
   renderDetail();
 }
 
@@ -3408,10 +3585,10 @@ function renderDetail(){
       ${optionRows}
     </div>
 
-    <div class="panel save-build-panel">
-      <div class="save-build-copy">Save this lens as an option for final comparison.</div>
+    <details class="panel save-build-panel"><summary>Compare different configurations of this lens</summary>
+      <div class="save-build-copy">Optional: save a configuration for comparison with another build.</div>
       <button class="save-build-btn" onclick="saveCurrentBuild(event)">Save Build</button>
-    </div>
+    </details>
 
     <div class="panel">
       <div class="label">Why this lens</div>
@@ -3804,18 +3981,27 @@ function framePadBackspace(){
   renderFramePad();
 }
 
+function setConsultationFramePrice(value){
+  framePrice = value == null || Number(value) === 0 ? null : Number(value);
+  // Saved builds are temporary alternatives in this consultation, not historical invoices.
+  consultationBuilds.forEach(b => {
+    b.total = Number(b.total) - (Number(b.framePrice) || 0) + (Number(framePrice) || 0);
+    b.framePrice = framePrice;
+  });
+}
+function refreshFramePriceView(){ if(state.screen === "compare") refreshFairComparison(); else updateFrameSummaryNoRender(); }
 function confirmFramePrice(){
   const val = Number(frameDraft || 0);
   if(!val) return;
-  framePrice = val;
+  setConsultationFramePrice(val);
   closeFramePad();
-  updateFrameSummaryNoRender();
+  refreshFramePriceView();
 }
 
 function clearFramePrice(event){
   if(event) event.stopPropagation();
-  framePrice = null;
-  updateFrameSummaryNoRender();
+  setConsultationFramePrice(null);
+  refreshFramePriceView();
 }
 
 
@@ -4245,9 +4431,23 @@ function closeHomeReset(){
   if(box) box.classList.remove("show");
 }
 
+function requestNewConsultation(){
+  if(window.confirm('Start a new consultation? This clears temporary selections and saved alternatives.')) startNewConsultation();
+}
 function startNewConsultation(){
   closeHomeReset();
-  state = {screen:"home",series:null,category:null,product:null,index:"1.50",coating:null,options:{}};
+  closeFramePad();
+  closeFairSettings();
+  clearTimeout(buildRemovePressTimer);
+  clearTimeout(complimentaryPressTimer);
+  complimentarySuppressClick = false;
+  document.getElementById('buildToast')?.remove();
+  framePrice = null; frameDraft = '';
+  fairConfig=null; fairOverrides={}; fairExpanded=true; fairProducts=[]; fairOrders.clear();
+  consultationBuilds = []; selectedBuildIds = []; activeFinalBuildIds = []; buildUidCounter = 1;
+  photoColourOpen = false; summaryPhotoColourOpen = false; finalPhotoColourOpenBuildId = null;
+  preserveSummaryScrollOnce = false;
+  state = {screen:"home",series:null,category:null,product:null,index:"1.50",coating:null,options:{},complimentaryOptions:{}};
   compareState = {type:null,items:[]};
   comparisonDetailReturn = null;
   comparisonView = {mode:"family",series:null,category:null};
@@ -4271,6 +4471,7 @@ function goBack(){
     return;
   }
   if(state.screen === "detail" && comparisonDetailReturn){
+    captureFairDetail();
     const destination = comparisonDetailReturn;
     comparisonDetailReturn = null;
     comparisonView = {...destination.view};

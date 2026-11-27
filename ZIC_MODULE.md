@@ -312,3 +312,81 @@ Removed the consultation annotation canvases, pen drawing handlers, two-finger c
 Single-summary and final saved-build comparison screens apply `touch-action: manipulation` to the body, including surrounding blank space, sticky totals, build chips and the frame-price keypad. This disables double-tap zoom while allowing normal scrolling and intentional pinch zoom. The rule is removed when navigating to other screens. No global viewport zoom restriction or replacement click handler is introduced.
 
 The full ZIP retains 343 files; only `index.html`, `trigger/deploy.txt` and `ZIC_MODULE.md` change. All 340 assets remain byte-identical to R6. The R6 3Dv print correction remains included. Automated verification checks both scripts, annotation removal, quotation screen touch-mode changes, summary/frame/options flows, comparison navigation and unchanged product data and printing code. Physical iPad/Bluefy touch behaviour has not been exercised.
+
+
+# Fair Comparison staged release notes — 27 November 2026
+
+## R8 — Consultation frame ownership
+- One frame price per current consultation. Changing or clearing the frame updates every temporary saved build by replacing only its frame component; lens configurations and lens charges are retained.
+- Activating a saved alternative does not restore a historical frame price.
+- Explicit New consultation button on Home with confirmation. Clears current frame price, temporary builds, compare ticks, complimentary and photo-picker states. Home/back navigation alone does not clear the session.
+- Existing comparison UI and pricing/printing engine unchanged.
+
+## R9 — Unified fair comparison
+- Family and manually selected cross-series comparisons use the same shared configuration panel. Enter frame, index, coating, clear/PhotoFusion, colour and i.Scription once; quote totals are computed using the original R7 total() and summaryGrandTotal() functions, without changing RRP data.
+- Linked by default. Each card has Customise/Link to shared. Use the existing lens artwork or name to open the individual configuration; changes carried back become a custom override. Frame remains consultation-wide even for custom lens options.
+- Incompatible linked configurations show an unavailable state and no total; common settings filtered to available combinations. Explicit confirmation required before applying common clear recovery defaults. No silent substitutions after selection.
+- Save Build is no longer required for normal design comparisons. It remains in an optional expandable panel for same-design/different-configuration comparisons; original saved-build capacity and compare limits retained.
+- New consultation also clears shared settings and per-lens overrides. Existing summary and print paths retained.
+
+## R10 — Sticky lens headers and consultation navigation
+- Tablet/desktop comparison columns (viewport above 900 CSS px): title and shared configuration scroll away; series/design name remains sticky, aligned to columns. Settings shortcut opens a dialog without scrolling to the beginning. Original artwork or name still opens product detail.
+- Narrower viewports retain existing wrapped card titles, rather than displaying misleading sticky column labels.
+- Comparison bar sits above fixed series navigation; optional saved-build strip still accessible.
+- Existing R7 assets, product descriptions, pricing tables, total functions, print code and general cross-series tick limits are retained.
+
+## Test scope and limitations
+Tests ran in Chromium at a 1032 × 1376 CSS-pixel tablet viewport. Automated function checks were supplemented by a tap-through UI test for R10; these are not real recruited optometrist/customer usability sessions. External PDF.js loading was bypassed in the test harness only because network/file navigation was restricted; the deployed HTML retains the original PDF.js reference. Physical iPad Safari/Bluefy behaviour, PDF brochure rendering and actual Bluetooth printing have not been verified. The R7 printer/TSPL functions, RRP data, and existing total calculation functions were checked for exact source equality. Real-world review should include a print and the same customer scenario before live rollout. Do not deploy all revisions at once: use each independently as a complete package and retain the previous working ZIP for rollback. Temporary saved alternatives are not invoices; their frame amounts track the current consultation. No GitHub deployment was performed.
+
+## Automated checks for this revision
+
+```text
+PASS home boot
+PASS saved frame synchronised
+PASS saved totals correct
+PASS activate does not restore old frame
+PASS remove frame all totals
+PASS reset temporary data
+PASS family quotes all four lenses
+PASS shared options and frame
+PASS cmpure summary parity
+PASS cmplus summary parity
+PASS cmsuperb summary parity
+PASS cmindprog summary parity
+PASS individual override and complimentary retained
+PASS relink
+PASS incompatible index flagged without silent substitution
+PASS common index recovers comparison
+PASS mixed-series PhotoFusion quotes
+PASS Light matrix summary parity
+PASS frame keypad UI updates quotes
+sticky top 0
+PASS sticky header locks
+PASS settings shortcut
+PASS frame pad from overlay
+PASS close overlay
+PASS new consultation clears shared and custom
+No browser page errors
+```
+
+## Tap-through UI tests
+
+```text
+PASS tap-through: family, shared frame/index, two-lens comparison, cross-series third lens
+PASS five cross-series columns without viewport overflow
+PASS image-to-detail-to-summary tap-through; no re-entry
+PASS new consultation button clears current session
+No browser page errors
+```
+
+## R11 — Comparison ordering and consultation reset affordance
+- Drag the six-dot handle on a comparison header to move its full column. On narrower layouts the handle is in the card title. A short movement threshold avoids incidental activation; keyboard left/right also works. Ordering is held separately per family/category or selected comparison category; newly included lenses append to the retained order. Explicit new consultation clears ordering. Product IDs continue to own pricing and overrides.
+- Home reset is a muted circular-arrow icon with a 44px touch target and existing confirmation. It resets consultation data, not the browser page.
+- No changes to the R10 pricing or printing functions, or assets. Chromium mouse and emulated touch tested; physical iPad and printing not tested.
+
+## R12 — Quiet utilities and selected-lens removal
+- Shared frame control: borderless `Frame + Add` or tappable amount; no Edit label. Existing Clear action remains in muted text. Both normal and overlay panels share the same renderer.
+- Hold a manual comparison selection chip for one second to remove it. Short taps do not remove; movement over 9 CSS pixels, cancellation or loss of pointer capture cancels a pending hold. Delete/Backspace is the keyboard alternative. No confirmation or delete icon.
+- Removal via chip, comparison tick, or clearing manual selection also discards the removed lens's temporary override and manual comparison ordering entry. Re-selecting appends it, linked to current shared settings; existing compatibility checks still apply. Other overrides, frame price and selected ordering remain intact. Automatic family comparisons still show the full family.
+- A single borderless grey shared-settings gear now sits in its own right-aligned sticky toolbar, outside all lens columns. Drag handles and information icons remain on each lens. Existing mobile breakpoint and shared settings overlay are retained.
+- R11 remains the rollback package. Chromium mouse/touch emulation passed; physical iPad, external PDF and physical printing remain unverified.
