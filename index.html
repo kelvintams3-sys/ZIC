@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="zic-release" content="2026-11-27-fair-comparison-r12">
+<meta name="zic-release" content="2026-11-28-fair-comparison-r13">
 <title>ZEISS Lens Navigator R10</title>
 <style>
 :root{
@@ -2849,7 +2849,7 @@ function scheduleFinalCompareSync(){
 }
 function renderFinalCompare(buildIds){
   state.screen = 'finalCompare';
-  activeFinalBuildIds = buildIds.map(id => buildByUid(id)).filter(Boolean).map(b => b.uid).slice(0,MAX_BUILD_COMPARISONS);
+  activeFinalBuildIds = buildIds.map(id => buildByUid(id)).filter(Boolean).slice(0,MAX_BUILD_COMPARISONS).sort((a,b)=>priceOrder(a.total,b.total)).map(b => b.uid);
   app('', finalCompareBody(activeFinalBuildIds));
   const sticky = document.getElementById('stickyFooter');
   if(sticky) sticky.innerHTML = finalStickyBars(activeFinalBuildIds) + buildStripMarkup();
@@ -2894,7 +2894,7 @@ function renderCategories(seriesId){
     <div class="product-card" onclick="renderProducts('${id}')">
       <div>
         <div class="product-name">${categoryNames[id]}</div>
-        <div class="from">${categorySubs[id] || ""}</div>
+        <div class="from">${state.series === "light" && id === "digital" ? "Clear distance vision with enhanced near comfort for screens and close work. Available in +0.50 D and +1.00 D additions." : (categorySubs[id] || "")}</div>
       </div>
       <div class="chev">›</div>
     </div>
@@ -2954,7 +2954,7 @@ function toggleCompare(event, productId, category){
 // R12: removing a selection discards only that lens's temporary override and manual order.
 function forgetComparedLens(id){
   delete fairOverrides[id];
-  for(const [key,ids] of fairOrders) if(key.startsWith('selected:')) fairOrders.set(key,ids.filter(x=>x!==id));
+  for(const [key,ids] of fairOrders) if(key.startsWith('selected:') && ids.includes(id)) fairOrders.delete(key);
 }
 function removeComparedLens(id){
   if(!compareState.items.includes(id)) return;
@@ -3127,7 +3127,17 @@ function captureFairDetail(){
 // R11: order is presentation state, keyed by comparison context; product IDs own configurations.
 let fairOrders = new Map(), fairDrag = null;
 function fairOrderKey(){return comparisonView.mode==='family' ? 'family:'+state.series+':'+state.category : 'selected:'+compareState.type;}
-function fairOrdered(products){const previous=fairOrders.get(fairOrderKey())||[];const byId=new Map(products.map(p=>[p.id,p]));return [...previous.filter(id=>byId.has(id)).map(id=>byId.get(id)),...products.filter(p=>!previous.includes(p.id))];}
+// R13: use the actual displayed quote, never a hard-coded series hierarchy.
+function fairOrdered(products){
+  const key=fairOrderKey(), previous=fairOrders.get(key)||[], byId=new Map(products.map(p=>[p.id,p]));
+  if(previous.length===products.length && previous.every(id=>byId.has(id))) return previous.map(id=>byId.get(id));
+  fairOrders.delete(key);
+  return products.map(p=>({p,price:fairQuote(p)?.grand})).sort((a,b)=>priceOrder(a.price,b.price)).map(x=>x.p);
+}
+function priceOrder(a,b){
+  const x=Number.isFinite(a)?a:Infinity, y=Number.isFinite(b)?b:Infinity;
+  return x===y?0:x<y?-1:1;
+}
 function reorderFair(from,to){
   const ids=fairProducts.map(p=>p.id), a=ids.indexOf(from), b=ids.indexOf(to);
   if(a<0||b<0||a===b)return;
@@ -3145,9 +3155,9 @@ function renderComparison(){
   if(!category || !state.series){ renderHome(); return; }
   state.screen = "compare";
   state.category = category;
-  const selected = fairOrdered(family
+  let selected = family
     ? (seriesData()[category] || [])
-    : compareState.items.map(id => findProduct(id)).filter(Boolean).slice(0,MAX_GENERAL_COMPARISONS));
+    : compareState.items.map(id => findProduct(id)).filter(Boolean).slice(0,MAX_GENERAL_COMPARISONS);
   if(!selected.length){ renderCategories(); return; }
   fairProducts=selected;
   if(!fairConfig){
@@ -3159,6 +3169,8 @@ function renderComparison(){
       }
     }
   }
+  selected = fairOrdered(selected);
+  fairProducts = selected;
   const singleProduct = selected.length === 1;
   const stickyNames = singleProduct ? '' : `<div class="fair-sticky" style="--compare-count:${selected.length}"><div class="fair-sticky-toolbar"><button type="button" class="fair-settings-utility" onclick="openFairSettings()" aria-label="Open shared configuration" title="Shared configuration"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/><path d="M10 3h4l.6 2.3 1.5.9 2.3-.7 2 3.5-1.7 1.6v1.8l1.7 1.6-2 3.5-2.3-.7-1.5.9L14 21h-4l-.6-2.3-1.5-.9-2.3.7-2-3.5 1.7-1.6v-1.8L3.6 9l2-3.5 2.3.7 1.5-.9z"/></svg></button></div>${selected.map(p=>`<div class="fair-sticky-cell" data-fair-column="${p.id}"><div>${p.image?p.name:`<button class="compare-name-link" onclick="openProductFromComparison('${p.id}')">${p.name}</button>`}</div><div class="fair-sticky-actions">${fairHandle(p)}${productInfoIconHtml(p)}</div></div>`).join('')}</div>`;
   const cards = selected.map(p => `
