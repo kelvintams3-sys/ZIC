@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="zic-release" content="2026-12-04-fair-comparison-r13">
-<title>ZEISS Lens Navigator R13</title>
+<meta name="zic-release" content="2026-12-04-fair-comparison-r15">
+<title>ZEISS Lens Navigator R15</title>
 <style>
 :root{
   --bg:#F7F9FC; --card:#fff; --ink:#071b52; --text:#111827;
@@ -153,7 +153,6 @@ body.summary-touch-mode{touch-action:manipulation;}
 .compare-grid{display:grid;grid-template-columns:repeat(var(--compare-count,3),minmax(0,1fr));gap:14px}
 .compare-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
 .compare-name{display:flow-root;color:var(--ink);font-size:20px;font-weight:760;line-height:1.18;min-height:70px;overflow-wrap:anywhere}
-.compare-tag{color:var(--muted);font-size:15px;margin:8px 0 12px;line-height:1.25;min-height:38px;display:flex;align-items:flex-start}
 .compare-image-stage{width:100%;height:180px;display:flex;align-items:center;justify-content:center;border:1px solid #f0f1f3;border-radius:14px;overflow:hidden;background:#fff}
 .compare-image-stage img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 .compare-image-stage.compare-image-link{cursor:pointer;touch-action:manipulation;transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease}
@@ -176,15 +175,10 @@ body.summary-touch-mode{touch-action:manipulation;}
 .compare-single .compare-card{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;padding:28px;align-items:start}
 .compare-single-main,.compare-single-info{min-width:0}
 .compare-single .compare-name{min-height:0;font-size:24px;line-height:1.25}
-.compare-single .compare-tag{min-height:0;margin:8px 0 16px}
 .compare-single .compare-image-stage{height:270px}
 .compare-single .compare-section-title{height:auto;margin-top:22px;align-items:flex-start}
 .compare-single-info>.compare-section-title:first-child{margin-top:0}
 .compare-single .compare-bullet{font-size:16px;line-height:1.5;margin:10px 0}
-@media(min-width:621px){
-  .compare-single .compare-card{position:relative}
-  .compare-single .compare-card-action{position:absolute;top:12px;right:12px;float:none}
-}
 @media(max-width:620px){
   .compare-single .compare-card{grid-template-columns:minmax(0,1fr);gap:24px;padding:20px}
   .compare-single .compare-image-stage{height:240px}
@@ -1414,14 +1408,31 @@ color:white;
 .fair-quote{font-size:14px;line-height:1.4;margin:14px 0 8px;color:var(--ink);overflow-wrap:anywhere}.fair-quote-mode{font-weight:700;color:var(--muted);font-size:12px;margin-bottom:6px}.fair-price-row{display:flex;justify-content:space-between;gap:5px;margin-top:5px;flex-wrap:wrap}.fair-total{background:#e8f2fc;border-radius:9px;padding:9px;margin-top:8px;font-size:12px}.fair-total strong{display:block;font-size:clamp(16px,2vw,24px)}.fair-quote .fair-link{margin-top:6px;width:100%}.fair-warning{background:#fff7e5;color:#754c00;padding:8px;border-radius:8px;font-size:14px;margin-top:8px}.save-build-panel summary{cursor:pointer;font-weight:650;color:var(--ink)}
 
 .fair-heading{font-size:22px;color:var(--ink);margin:0 0 12px}.fair-sticky{display:none}.frame-pad-overlay{z-index:10020}.fair-settings-overlay{position:fixed;inset:0;background:rgba(0,0,0,.24);display:flex;justify-content:center;align-items:flex-start;padding:50px 18px;z-index:10010}.fair-settings-sheet{width:min(800px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:18px;padding:16px}.fair-settings-sheet>.fair-link{display:block;margin:0 0 10px auto}
-@media(min-width:901px){.fair-sticky{display:grid;position:sticky;top:0;z-index:30;grid-template-columns:repeat(var(--compare-count),minmax(0,1fr));gap:14px;background:var(--bg);padding:6px 0}.fair-sticky-cell{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px;text-align:center;padding:10px 6px;border:1px solid #d7e3f3;border-radius:12px;background:#fff;color:var(--ink);font-size:clamp(13px,1.5vw,20px);font-weight:750;min-width:0;overflow-wrap:anywhere}.fair-sticky-settings{padding:4px 7px;font-size:16px}.fair-sticky+.compare-grid .compare-name{display:none}.compare-layout.screen-shell{animation:none}.fair-sticky+.compare-grid{align-items:stretch}}
+@media(min-width:901px){
+  .fair-sticky{display:grid;position:sticky;top:0;z-index:30;grid-template-columns:repeat(var(--compare-count),minmax(0,1fr));column-gap:14px;background:var(--bg);padding-top:6px}
+  .fair-sticky-cell{display:flex;min-width:0;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;padding:5px 4px 0}
+  .fair-sticky-cell.is-compared{border-color:#bfd2ee}
+  .fair-sticky+.compare-grid .compare-name{display:none}
+  .fair-sticky+.compare-grid .compare-card{border-radius:0 0 18px 18px;padding-top:8px}
+}
+.compare-card-heading{display:flex;flex:1;flex-direction:column;min-width:0;color:var(--ink);line-height:1.18}
+.compare-card-title{padding:0 6px}
+.compare-series-name{display:block;padding-top:4px;color:#55657c;font-size:12px;font-weight:650}
+.compare-design-name{display:block;margin-top:2px;font-size:clamp(15px,1.6vw,20px);font-weight:760;overflow-wrap:anywhere}
+.compare-card-tools{display:grid;grid-template-columns:44px 44px minmax(44px,1fr);align-items:center;margin-top:auto;min-height:44px}
+.compare-card-tools .reorder-handle{grid-column:1}
+.compare-card-tools .range-icon{grid-column:2;margin:0;padding:0}
+.compare-card-tools .compare-card-action{grid-column:3;justify-self:end;float:none;margin:0}
+.compare-card-tools .reorder-handle,.compare-card-tools .range-icon{width:44px;height:44px}
+.compare-grid .compare-name{display:flex;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.compare-grid .compare-name .reorder-handle{margin-left:0}
 
 .compare-layout.screen-shell{animation:none}.save-build-panel[open]{display:block}.save-build-panel[open] .save-build-copy{margin:12px 0}
 
 .app.has-series-dock{padding-bottom:max(96px,calc(env(safe-area-inset-bottom) + 78px))}
 .app.has-series-dock.has-build-strip{padding-bottom:max(144px,calc(env(safe-area-inset-bottom) + 122px))}
 
-.fair-overlay-title{margin-right:auto}.fair-sticky-cell{flex-direction:column;flex-wrap:nowrap;justify-content:space-between}.fair-sticky-name{display:flow-root;width:100%}.fair-sticky-actions{display:flex;align-items:center;justify-content:center;gap:4px;min-height:30px}.fair-sticky-actions .range-icon{margin:0}
+.fair-overlay-title{margin-right:auto}
 
 /* R11: discreet consultation reset and isolated comparison reorder controls */
 .consultation-reset-row{display:flex;justify-content:flex-end;margin-bottom:0;height:40px;align-items:center}
@@ -3000,7 +3011,7 @@ function clearCompare(){
 
 function alignCompareSections(){
   requestAnimationFrame(() => {
-    const groups = [".compare-name", ".compare-tag", ".fair-quote", ".compare-why-body"];
+    const groups = [".compare-name", ".fair-quote", ".compare-why-body"];
     groups.forEach(selector => {
       const els = Array.from(document.querySelectorAll(selector));
       if(!els.length) return;
@@ -3137,6 +3148,33 @@ function beginFairDrag(e){if(!e.isPrimary||e.button!==0||fairDrag)return;const h
 function moveFairDrag(e){const d=fairDrag;if(!d||e.pointerId!==d.pointer)return;if(!d.active){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<7)return;d.active=true;d.source.classList.add('reorder-source');d.ghost=document.createElement('div');d.ghost.className='reorder-ghost';d.ghost.textContent=findProduct(d.id).name;document.body.appendChild(d.ghost);}e.preventDefault();d.ghost.style.left=e.clientX+'px';d.ghost.style.top=e.clientY+'px';const group=d.source.parentElement;const cells=[...group.children].filter(el=>el.dataset.fairColumn);const hit=cells.find(el=>{const r=el.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&(group.classList.contains('fair-sticky')||e.clientY>=r.top&&e.clientY<=r.bottom);});if(d.target!==hit){d.target?.classList.remove('reorder-target');d.target=hit;if(hit!==d.source)hit?.classList.add('reorder-target');}}
 function endFairDrag(e,commit){const d=fairDrag;if(!d||e.pointerId!==d.pointer)return;fairDrag=null;d.source.classList.remove('reorder-source');d.target?.classList.remove('reorder-target');d.ghost?.remove();if(d.handle.hasPointerCapture(e.pointerId))d.handle.releasePointerCapture(e.pointerId);if(commit&&d.active&&d.target)reorderFair(d.id,d.target.dataset.fairColumn);}
 
+function comparisonCardHeading(p, category, canReorder){
+  const series = p.id === 'syp' ? 'SmartLife Young PRO'
+    : p.series === 'clearmind' ? 'ClearMind PRO' : SERIES_BUTTON_LABELS[p.series];
+  const model = p.name.replace(/^ZEISS /, '').replace(series, '')
+    .replace(/\b(?:Progressive|Digital|Single Vision)\b/, '').trim().replace(/\s+/g, ' ');
+  const name = escapeLabelHtml(p.name).replace(/"/g, '&quot;');
+  const design = escapeLabelHtml(model === 'Lens' || !model ? categoryNames[category] : model)
+    .replace('Individual 3', 'Individual&nbsp;3');
+
+  return `
+    <div class="compare-card-heading">
+      <div class="compare-card-title">
+        <div>
+          <span class="compare-series-name">${series}</span>
+          ${p.image ? `<span class="compare-design-name" title="${name}">${design}</span>`
+            : `<button class="compare-name-link compare-design-name" type="button" aria-label="Open ${name} menu"
+                onclick="openProductFromComparison('${p.id}')">${design}</button>`}
+        </div>
+      </div>
+      <div class="compare-card-tools">
+        ${canReorder ? fairHandle(p) : ''}
+        ${productInfoIconHtml(p)}
+        ${compareCardAction(p,category)}
+      </div>
+    </div>`;
+}
+
 function renderComparison(){
   if(comparisonView.mode === "selected" && !compareState.items.length){
     comparisonView = {mode:"family",series:state.series,category:state.category};
@@ -3167,17 +3205,15 @@ function renderComparison(){
       <div class="fair-sticky-toolbar"><button type="button" class="fair-settings-utility" onclick="openFairSettings()" aria-label="Open shared configuration" title="Shared configuration"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/><path d="M10 3h4l.6 2.3 1.5.9 2.3-.7 2 3.5-1.7 1.6v1.8l1.7 1.6-2 3.5-2.3-.7-1.5.9L14 21h-4l-.6-2.3-1.5-.9-2.3.7-2-3.5 1.7-1.6v-1.8L3.6 9l2-3.5 2.3.7 1.5-.9z"/></svg></button></div>
       ${selected.map(p => `
         <div class="fair-sticky-cell${compareState.items.includes(p.id) ? ' is-compared' : ''}" data-fair-column="${p.id}">
-          <div class="fair-sticky-name">${compareCardAction(p,category)}${p.image?p.name:`<button type="button" class="compare-name-link" onclick="openProductFromComparison('${p.id}')">${p.name}</button>`}</div>
-          <div class="fair-sticky-actions">${fairHandle(p)}${productInfoIconHtml(p)}</div>
+          ${comparisonCardHeading(p,category,true)}
         </div>
       `).join('')}
     </div>`;
   const cards = selected.map(p => `
     <div class="compare-card${compareState.items.includes(p.id) ? ' is-compared' : ''}" data-fair-column="${p.id}">
       ${singleProduct ? '<div class="compare-single-main">' : ''}
-      <div class="compare-name">${compareCardAction(p,category)}${p.image ? p.name : `<button type="button" class="compare-name-link" onclick="openProductFromComparison('${p.id}')">${p.name}</button>`}${productInfoIconHtml(p)}${singleProduct?'':fairHandle(p)}</div>
+      <div class="compare-name">${comparisonCardHeading(p,category,!singleProduct)}</div>
       <div class="compare-stars">${comfortStars(p.id)}</div>
-      <div class="compare-tag">${p.tag}</div>
       ${p.image ? `<div class="compare-image-stage compare-image-link" role="button" tabindex="0" aria-label="Open ${p.name} menu" onclick="openProductFromComparison('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductFromComparison('${p.id}')}"><img src="${p.image}" alt="${p.name}"></div>` : ``}
       ${fairCardPrice(p)}
       ${singleProduct ? '</div><div class="compare-single-info">' : ''}
@@ -3200,7 +3236,9 @@ function openProductFromComparison(id){
 function productInfoIconHtml(p, detail=false){
   const iconClass = detail ? "info" : "range-icon";
   if(!CLEARMIND_SINGLE_VISION_PAGE_INFO[p.id]){
-    return `<span class="${iconClass}" onclick="openRange(event,'${p.id}')">ⓘ</span>`;
+    if(detail) return `<span class="${iconClass}" onclick="openRange(event,'${p.id}')">ⓘ</span>`;
+    const name = escapeLabelHtml(p.name).replace(/"/g, '&quot;');
+    return `<button type="button" class="${iconClass} product-info-button" aria-label="More about ${name}" onclick="openRange(event,'${p.id}')">ⓘ</button>`;
   }
   return `<button type="button" class="${iconClass} product-info-button" aria-label="More about ${p.name}" onclick="openClearMindSingleVisionPage(event,'${p.id}')">ⓘ</button>`;
 }
