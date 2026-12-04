@@ -2874,7 +2874,8 @@ function scheduleFinalCompareSync(){
 }
 function renderFinalCompare(buildIds){
   state.screen = 'finalCompare';
-  activeFinalBuildIds = buildIds.map(id => buildByUid(id)).filter(Boolean).map(b => b.uid).slice(0,MAX_BUILD_COMPARISONS);
+  activeFinalBuildIds = buildIds.map(buildByUid).filter(Boolean).slice(0,MAX_BUILD_COMPARISONS)
+    .sort((a,b) => a.total - b.total).map(b => b.uid);
   app('', finalCompareBody(activeFinalBuildIds));
   const sticky = document.getElementById('stickyFooter');
   if(sticky) sticky.innerHTML = finalStickyBars(activeFinalBuildIds) + buildStripMarkup();
@@ -3136,7 +3137,15 @@ function captureFairDetail(){
 // R11: order is presentation state, keyed by comparison context; product IDs own configurations.
 let fairOrders = new Map(), fairDrag = null;
 function fairOrderKey(){return comparisonView.mode==='family' ? 'family:'+state.series+':'+state.category : 'selected:'+compareState.type;}
-function fairOrdered(products){const previous=fairOrders.get(fairOrderKey())||[];const byId=new Map(products.map(p=>[p.id,p]));return [...previous.filter(id=>byId.has(id)).map(id=>byId.get(id)),...products.filter(p=>!previous.includes(p.id))];}
+function fairOrdered(products){
+  const previous = fairOrders.get(fairOrderKey()) || [];
+  const byId = new Map(products.map(p => [p.id, p]));
+  const manual = previous.filter(id => byId.has(id));
+  const remaining = products.filter(p => !manual.includes(p.id));
+  const byPrice = remaining.map(p => ({product:p, price:fairQuote(p)?.grand ?? Infinity}));
+  byPrice.sort((a,b) => a.price === b.price ? 0 : a.price - b.price);
+  return [...manual.map(id => byId.get(id)), ...byPrice.map(entry => entry.product)];
+}
 function reorderFair(from,to){
   const ids=fairProducts.map(p=>p.id), a=ids.indexOf(from), b=ids.indexOf(to);
   if(a<0||b<0||a===b)return;
@@ -3184,21 +3193,23 @@ function renderComparison(){
   if(!category || !state.series){ renderHome(); return; }
   state.screen = "compare";
   state.category = category;
-  const selected = fairOrdered(family
+  const products = family
     ? (seriesData()[category] || [])
-    : compareState.items.map(id => findProduct(id)).filter(Boolean).slice(0,MAX_GENERAL_COMPARISONS));
-  if(!selected.length){ renderCategories(); return; }
-  fairProducts=selected;
+    : compareState.items.map(id => findProduct(id)).filter(Boolean).slice(0,MAX_GENERAL_COMPARISONS);
+  if(!products.length){ renderCategories(); return; }
+  fairProducts=products;
   if(!fairConfig){
-    fairConfig=fairDefault(selected[0]);
-    if(!selected.every(p=>fairSupported(p,fairConfig))){
+    fairConfig=fairDefault(products[0]);
+    if(!products.every(p=>fairSupported(p,fairConfig))){
       // First use only: choose an initial common combination if one exists.
       outer: for(const index of ['1.50','1.60','1.67','1.74']) for(const coating of ['platinum','chrome','gold']){
-        const c={...fairConfig,index,coating};if(selected.every(p=>fairSupported(p,c))){fairConfig=c;break outer;}
+        const c={...fairConfig,index,coating};if(products.every(p=>fairSupported(p,c))){fairConfig=c;break outer;}
       }
     }
   }
   applyCommonFairCoating(category);
+  const selected = fairOrdered(products);
+  fairProducts=selected;
   const singleProduct = selected.length === 1;
   const stickyNames = singleProduct ? '' : `
     <div class="fair-sticky" style="--compare-count:${selected.length}">
