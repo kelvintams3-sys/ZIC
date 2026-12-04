@@ -390,8 +390,3 @@ No browser page errors
 - Removal via chip, comparison tick, or clearing manual selection also discards the removed lens's temporary override and manual comparison ordering entry. Re-selecting appends it, linked to current shared settings; existing compatibility checks still apply. Other overrides, frame price and selected ordering remain intact. Automatic family comparisons still show the full family.
 - A single borderless grey shared-settings gear now sits in its own right-aligned sticky toolbar, outside all lens columns. Drag handles and information icons remain on each lens. Existing mobile breakpoint and shared settings overlay are retained.
 - R11 remains the rollback package. Chromium mouse/touch emulation passed; physical iPad, external PDF and physical printing remain unverified.
-
-## R13 — Automatic price ordering and Light 2 Digital wording
-- Light 2 Digital only: Clear distance vision with enhanced near comfort for screens and close work. Available in +0.50 D and +1.00 D additions.
-- Family and selected comparisons automatically order by the displayed configured grand total (unavailable last, equal prices stable). Existing manual drag order remains for the same selection; a changed selection returns to automatic order. Saved-build comparisons order by actual saved totals. No new controls.
-- R12 is the rollback package.

@@ -71,3 +71,12 @@ Tests: family/cross-series selection, five columns, mouse drag first to last, em
 
 ## R12
 Frame utility styling, one-second hold to remove manual comparison chips and reset individual overrides, independent sticky shared-settings gear. Clear frame action is retained as muted text. No changes to pricing/print engine or assets. Regression checks: five cross-series columns, drag order/alignment and price identity, detail/summary navigation, reset; emulated touch drag and cancellation. New checks: add frame, tap amount, cancel edit, short tap and movement cancellation, touch hold, preserve other override/order, re-add linked and appended, independent gear at sticky scroll position, overlay frame clearing. No page errors. Sticky locking tested at 1032 x 1200 where page had enough scroll range. Physical iPad and printer not tested; external PDF.js omitted in test harness only.
+
+## R13 — Comparison controls and shared coating
+
+- The top edge of each lens card shows **+ Compare** or **×**. The sticky lens header carries those same actions on wider screens. Removing a lens and adding it back brings its custom quote back into the selection.
+- **Compare (n)** appears beside the family tabs on series pages and activates at two selections. In the open comparison, the family tabs take you back to series browsing and **×** removes the selected lens in place.
+- **Clear selection** is available in expanded Shared configuration.
+- A carried coating that cannot be priced for a linked lens falls back to the lowest-priced compatible coating shared across the series at the chosen index and options. Light 2 Chrome switches to DuraVision Plus Platinum when opening SmartLife PRO or ClearMind. The comparison recalculates the linked lens totals as soon as the series opens.
+
+Automated checks reproduced the R12 coating warning and exercised the R13 series navigation, selection removal and recovery, shared frame price, Digital options, summary totals, and TSPL output. Physical iPad and printer checks are pending.
