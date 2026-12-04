@@ -1417,7 +1417,7 @@ color:white;
 }
 .compare-card-heading{display:flex;flex:1;flex-direction:column;min-width:0;color:var(--ink);line-height:1.18}
 .compare-card-title{padding:0 6px}
-.compare-series-name{display:block;padding-top:4px;color:#55657c;font-size:12px;font-weight:650}
+.compare-series-name{display:block;padding-top:4px;color:var(--ink);font-size:16px;font-weight:650;overflow-wrap:anywhere}
 .compare-design-name{display:block;margin-top:2px;font-size:clamp(15px,1.6vw,20px);font-weight:760;overflow-wrap:anywhere}
 .compare-card-tools{display:grid;grid-template-columns:44px 44px minmax(44px,1fr);align-items:center;margin-top:auto;min-height:44px}
 .compare-card-tools .reorder-handle{grid-column:1}
@@ -3012,7 +3012,7 @@ function clearCompare(){
 
 function alignCompareSections(){
   requestAnimationFrame(() => {
-    const groups = [".compare-name", ".fair-quote", ".compare-why-body"];
+    const groups = [".compare-series-name", ".compare-name", ".fair-quote", ".compare-why-body"];
     groups.forEach(selector => {
       const els = Array.from(document.querySelectorAll(selector));
       if(!els.length) return;
@@ -3022,6 +3022,10 @@ function alignCompareSections(){
     });
   });
 }
+
+window.addEventListener('resize', () => {
+  if(state.screen === 'compare' && fairProducts.length > 1) alignCompareSections();
+});
 
 function renderCompareSelected(){
   if(compareState.items.length < 2) return;
