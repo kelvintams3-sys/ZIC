@@ -1928,11 +1928,12 @@ const categoryNames = {
 };
 
 const categorySubs = {
-  progressive:"Seamless vision from near to far, at every distance.",
+  progressive:"Seamless vision from near to far",
   digital:"Clear distance vision with added support for screens and close work, suitable for reading additions up to +1.25D.",
   single:"Single Vision lenses",
   young:"For young children"
 };
+const LIGHT_2_DIGITAL_ADDITIONS = "Available in +0.50 and +1.00 additions";
 
 const coatingNames = {
   chrome: "DuraVision Plus Chrome",
@@ -2922,7 +2923,7 @@ function renderCategories(seriesId){
     <div class="product-card" onclick="renderProducts('${id}')">
       <div>
         <div class="product-name">${categoryNames[id]}</div>
-        <div class="from">${categorySubs[id] || ""}</div>
+        <div class="from">${state.series === "light" && id === "digital" ? LIGHT_2_DIGITAL_ADDITIONS : categorySubs[id] || ""}</div>
       </div>
       <div class="chev">›</div>
     </div>
@@ -3164,7 +3165,8 @@ function moveFairDrag(e){const d=fairDrag;if(!d||e.pointerId!==d.pointer)return;
 function endFairDrag(e,commit){const d=fairDrag;if(!d||e.pointerId!==d.pointer)return;fairDrag=null;d.source.classList.remove('reorder-source');d.target?.classList.remove('reorder-target');d.ghost?.remove();if(d.handle.hasPointerCapture(e.pointerId))d.handle.releasePointerCapture(e.pointerId);if(commit&&d.active&&d.target)reorderFair(d.id,d.target.dataset.fairColumn);}
 
 function comparisonCardHeading(p, category, canReorder){
-  const series = p.id === 'syp' ? 'SmartLife Young PRO'
+  const series = p.id === 'ldig' ? 'Digital Light 2'
+    : p.id === 'syp' ? 'SmartLife Young PRO'
     : p.series === 'clearmind' ? 'ClearMind PRO' : SERIES_BUTTON_LABELS[p.series];
   const model = p.name.replace(/^ZEISS /, '').replace(series, '')
     .replace(/\b(?:Progressive|Digital|Single Vision)\b/, '').trim().replace(/\s+/g, ' ');
@@ -3233,7 +3235,7 @@ function renderComparison(){
       ${fairCardPrice(p)}
       ${singleProduct ? '</div><div class="compare-single-info">' : ''}
       <div class="compare-section-title">Why this lens</div>
-      <div class="compare-why-body">${(p.why || []).map(x => `<div class="compare-bullet"><span>${x}</span></div>`).join("")}</div>
+      <div class="compare-why-body">${(p.id === 'ldig' ? [LIGHT_2_DIGITAL_ADDITIONS] : p.why || []).map(x => `<div class="compare-bullet"><span>${x}</span></div>`).join("")}</div>
       <div class="compare-section-title">Ordering Requirements</div>
       <div class="compare-req-body">${(p.requirements || []).filter(Boolean).map(x => `<div class="compare-bullet"><span>${x}</span></div>`).join("")}</div>
       ${singleProduct ? '</div>' : ''}
