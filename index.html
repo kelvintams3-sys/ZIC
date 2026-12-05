@@ -758,6 +758,13 @@ color:white;
   font-weight:600;
   letter-spacing:.01em;
 }
+.nav-back{
+  border:0;
+  background:none;
+  font-family:inherit;
+  padding:14px 0;
+  margin:-14px 0;
+}
 .nav-home:active,
 .nav-back:active{
   opacity:.5;
@@ -1505,7 +1512,7 @@ const LIGHT_SERIES_PDF_DATA = "assets/pdfs/9132503b8943cb22.pdf";
 
 const SMARTLIFE_PRO_PDF_DATA = {"syp": "assets/pdfs/91168fdf4a0f6c00.pdf", "vsp": "assets/pdfs/9f04177809e9f798.pdf", "vp3": "assets/pdfs/78e857d1a0ecf7c3.pdf", "dsp": "assets/pdfs/4800284f41a1698d.pdf", "dp3": "assets/pdfs/5cb69b740ac1159a.pdf", "spr": "assets/pdfs/15d04f7614fc3dca.pdf", "spp": "assets/pdfs/96b7dc653637726c.pdf", "sps": "assets/pdfs/71dd1070a10b8745.pdf", "sp3": "assets/pdfs/786f19ac190958ba.pdf"};
 
-const CLEARMIND_PRO_PDF_DATA = {"cmsv": "assets/pdfs/d298bed060afb388.pdf", "cmindsv": "assets/pdfs/a98dbe94b3b5e94e.pdf", "cmdig": "assets/pdfs/5f52e8dd8f7251d5.pdf", "cminddig": "assets/pdfs/1730581126d9e030.pdf", "cmpure": "assets/pdfs/61a14ee722eae9ea.pdf", "cmplus": "assets/pdfs/9974da629dc32be3.pdf", "cmsuperb": "assets/pdfs/d5f58339ca13c8e1.pdf", "cmindprog": "assets/pdfs/4195ed44e1e11b84.pdf"};
+const CLEARMIND_PRO_PDF_DATA = {"cmsv": "assets/pdfs/d298bed060afb388.pdf", "cmindsv": "assets/pdfs/a98dbe94b3b5e94e.pdf", "cmdig": CLEARMIND_DIGITAL_INFO_PDF_DATA, "cminddig": "assets/pdfs/f2bbfc381a763950.pdf", "cmpure": "assets/pdfs/61a14ee722eae9ea.pdf", "cmplus": "assets/pdfs/9974da629dc32be3.pdf", "cmsuperb": "assets/pdfs/d5f58339ca13c8e1.pdf", "cmindprog": "assets/pdfs/4195ed44e1e11b84.pdf"};
 
 
 
@@ -1864,7 +1871,7 @@ function infoPdfForProduct(p){
 }
 
 
-const DATA = {"light":{"digital":[{"id":"ldig","series":"light","name":"ZEISS Digital Light 2 3D","from":700,"tag":"Digital Support Lens","why":["Digital support lens.","ADD +0.50 / +1.00.","Comfortable near and device use."],"requirements":["Date of birth","Frame shape and size"],"defaultIndex":"1.50","defaultCoating":"chrome","priceMode":"matrix","prices":{"chrome":{"1.50":700,"1.60":1100,"1.67":1300,"1.74":1950},"platinum":{"1.50":800,"1.60":1200,"1.67":1400,"1.74":2050},"gold":{"1.50":1000,"1.60":1400,"1.67":1600,"1.74":2250}},"photoFusionPrices":{"chrome":{"1.50":1200,"1.60":1600,"1.67":1800,"1.74":2450},"platinum":{"1.50":1300,"1.60":1700,"1.67":1900,"1.74":2550},"gold":{"1.50":1500,"1.60":1900,"1.67":2100,"1.74":2750}},"iscription":true,"range":"Power range popup for ZEISS Digital Light 2 3D."}],"progressive":[{"id":"ld","series":"light","name":"ZEISS Progressive Light 2 D","from":810,"tag":"Entry Light 2 Progressive","why":["Entry Light 2 progressive.","Practical everyday comfort.","Easy progressive adaptation."],"requirements":["Frame shape and size"],"defaultIndex":"1.50","defaultCoating":"chrome","priceMode":"matrix","prices":{"chrome":{"1.50":810,"1.60":1190,"1.67":1560},"platinum":{"1.50":910,"1.60":1290,"1.67":1660},"gold":{"1.50":1110,"1.60":1490,"1.67":1860}},"photoFusionPrices":{"chrome":{"1.50":1310,"1.60":1690,"1.67":2060},"platinum":{"1.50":1410,"1.60":1790,"1.67":2160},"gold":{"1.50":1610,"1.60":1990,"1.67":2360}},"iscription":true,"range":"Power range popup for ZEISS Progressive Light 2 D.","image":"assets/images/bf227a7e0e8c7b5f.png"},{"id":"l3d","series":"light","name":"ZEISS Progressive Light 2 3D","from":1120,"tag":"Wider Clear Area","why":["Wider clear area.","Better everyday comfort.","Smoother viewing experience."],"requirements":["Frame shape and size"],"defaultIndex":"1.50","defaultCoating":"chrome","priceMode":"matrix","prices":{"chrome":{"1.50":1120,"1.60":1520,"1.67":1860,"1.74":2450},"platinum":{"1.50":1220,"1.60":1620,"1.67":1960,"1.74":2550},"gold":{"1.50":1420,"1.60":1820,"1.67":2160,"1.74":2750}},"photoFusionPrices":{"chrome":{"1.50":1620,"1.60":2020,"1.67":2360,"1.74":2950},"platinum":{"1.50":1720,"1.60":2120,"1.67":2460,"1.74":3050},"gold":{"1.50":1920,"1.60":2320,"1.67":2660,"1.74":3250}},"iscription":true,"range":"Power range popup for ZEISS Progressive Light 2 3D.","image":"assets/images/c6e4df07f6cb0c3d.png"},{"id":"l3dv","series":"light","name":"ZEISS Progressive Light 2 3DV","from":1600,"tag":"Widest Light 2 Clear Area","why":["Widest Light 2 clear area.","Better everyday comfort.","Easier adaptation."],"requirements":["Frame shape and size"],"defaultIndex":"1.50","defaultCoating":"chrome","priceMode":"matrix","prices":{"chrome":{"1.50":1600,"1.60":2000,"1.67":2360,"1.74":2750},"platinum":{"1.50":1700,"1.60":2100,"1.67":2460,"1.74":2850},"gold":{"1.50":1900,"1.60":2300,"1.67":2660,"1.74":3050}},"photoFusionPrices":{"chrome":{"1.50":2100,"1.60":2500,"1.67":2860,"1.74":3250},"platinum":{"1.50":2200,"1.60":2600,"1.67":2960,"1.74":3350},"gold":{"1.50":2400,"1.60":2800,"1.67":3160,"1.74":3550}},"iscription":true,"range":"Power range popup for ZEISS Progressive Light 2 3DV.","image":"assets/images/9d2cf93f389a8e01.png"}]},"smartlife":{"progressive":[{"id":"spr","name":"ZEISS SmartLife PRO Progressive Pure","from":2150,"tag":"Today's Connected Lifestyle","why":["Designed for today's connected lifestyle.","Comfortable vision from far to near.","Optimised for digital device use."],"requirements":["Date of birth","Frame shape and size"],"indices":{"1.50":2150,"1.60":2550,"1.67":2910,"1.74":3500},"pfusion":{"1.50":2850,"1.60":3250,"1.67":3410,"1.74":4000},"iscription":true,"range":"Official power range chart from ZEISS SmartLife PRO Progressive Pure.","image":"assets/images/dc211ec7afe46737.png","series":"smartlife","priceMode":"simple"},{"id":"spp","name":"ZEISS SmartLife PRO Progressive Plus","from":2700,"tag":"Frame Height Optimisation","why":["Adds FrameFit+ optimisation.","Corridor optimised according to frame height.","Larger near vision area than Progressive Pure."],"requirements":["Date of birth","Frame shape and size","FrameFit value"],"indices":{"1.50":2700,"1.60":3150,"1.67":3650,"1.74":4100},"pfusion":{"1.50":3400,"1.60":3850,"1.67":4150,"1.74":4500},"iscription":true,"range":"Official power range chart from ZEISS SmartLife PRO Progressive Plus.","image":"assets/images/46fe89d33da4fb43.png","series":"smartlife","priceMode":"simple"},{"id":"sps","name":"ZEISS SmartLife PRO Progressive Superb","from":3600,"tag":"FaceFit Optimisation","why":["Adds FaceFit technology.","Lens customised to your facial anatomy.","Larger clear zones than Progressive Plus."],"requirements":["Date of birth","Frame shape and size","Pantoscopic angle","Vertex distance","FrameFit value"],"indices":{"1.50":3600,"1.60":4100,"1.67":4600,"1.74":5100},"pfusion":{"1.50":4300,"1.60":4800,"1.67":5100,"1.74":5600},"iscription":true,"range":"Official power range chart from ZEISS SmartLife PRO Progressive Superb.","image":"assets/images/602d3d524739f828.png","series":"smartlife","priceMode":"simple"},{"id":"sp3","name":"ZEISS Progressive SmartLife PRO Individual 3","from":4850,"tag":"Intelligence Augmented Design","why":["Uses Intelligence Augmented Design technology.","Best-matched lens using millions of visual behaviour data points.","Personalised for anatomy, visual behaviour and lifestyle.","Choose Balanced, Intermediate or Near vision profile."],"requirements":["Date of birth","Frame shape and size","Pantoscopic angle","Vertex distance","Bow angle","FrameFit value","Vision Profile"],"indices":{"1.50":4850,"1.60":5300,"1.67":6000,"1.74":6600},"pfusion":{"1.50":5550,"1.60":6000,"1.67":6500,"1.74":7100},"iscription":true,"range":"Official power range chart from ZEISS Progressive SmartLife PRO Individual 3.","image":"assets/images/097b6f5f35a1b890.png","series":"smartlife","priceMode":"simple"}],"digital":[{"id":"dsp","name":"ZEISS SmartLife PRO Digital Lens","from":1320,"tag":"Digital Vision Support","why":["Designed for today's connected lifestyle.","Comfortable vision from far to near.","Reduces eye strain during prolonged screen use.","Customised digital support from +0.50 to +1.25 D."],"requirements":["Date of birth","Frame shape and size"],"indices":{"1.50":1320,"1.60":1650,"1.67":1970,"1.74":2700},"pfusion":{"1.50":2020,"1.60":2350,"1.67":2470,"1.74":3200},"iscription":true,"range":"Official power range chart from ZEISS SmartLife PRO Digital Lens.","series":"smartlife","priceMode":"simple"},{"id":"dp3","name":"ZEISS SmartLife PRO Digital Individual 3","from":1900,"tag":"Fully Personalised Digital Vision Support","why":["Intelligence Augmented Design technology.","Personalised for your anatomy, visual behaviour and lifestyle.","Customised digital support from +0.50 to +1.25 D.","Natural, comfortable vision throughout the day."],"requirements":["Date of birth","Frame shape and size","Pantoscopic angle","Vertex distance","FrameFit value","Visual Behaviour Profile"],"indices":{"1.50":1900,"1.60":2200,"1.67":2570,"1.74":3000},"pfusion":{"1.50":2600,"1.60":2900,"1.67":3070,"1.74":3500},"iscription":true,"range":"Official power range chart from ZEISS SmartLife PRO Digital<br>Individual 3.","series":"smartlife","priceMode":"simple"}],"single":[{"id":"vsp","name":"ZEISS SmartLife PRO Single Vision","from":1100,"tag":"Everyday Smart Vision","why":["Single vision lens designed for today’s connected lifestyle.","Supports dynamic visual behaviour when switching between distances.","A more advanced everyday single vision option."],"requirements":["Date of birth","Frame shape and size","Pantoscopic angle"],"indices":{"1.50":1100,"1.60":1350,"1.67":1550,"1.74":2140},"pfusion":{"1.50":1800,"1.60":2050,"1.67":2110,"1.74":2640},"iscription":true,"range":"Official power range chart from ZEISS SmartLife PRO Single Vision.","series":"smartlife","priceMode":"simple"},{"id":"vp3","name":"ZEISS SmartLife PRO Single Vision Individual 3","from":1680,"tag":"Fully Personalised Single Vision","why":["Individualised single vision design.","Uses wearer and frame measurements.","Premium single vision comfort for connected, multi-distance lifestyles."],"requirements":["Date of birth","Frame shape and size","Pantoscopic angle","Wrap angle","Back vertex distance"],"indices":{"1.50":1680,"1.60":1950,"1.67":2170,"1.74":2850},"pfusion":{"1.50":2380,"1.60":2650,"1.67":2670,"1.74":3350},"iscription":true,"range":"Official power range chart from ZEISS SmartLife PRO Single Vision<br>Individual 3.","series":"smartlife","priceMode":"simple"}],"young":[{"id":"syp","name":"ZEISS SmartLife Young PRO Single Vision","from":1050,"tag":"Young Wearers","why":["Designed for children and teenagers.","Considers young wearers’ changing anatomy.","A good choice for school, outdoor activity and screen use."],"requirements":["Date of birth","Frame shape and size","Pantoscopic angle"],"indices":{"1.50":1050,"1.60":1280,"1.67":1450,"1.74":2090},"pfusion":{"1.50":1750,"1.60":1980,"1.67":2030,"1.74":2590},"iscription":true,"range":"Official power range chart from ZEISS SmartLife Young PRO Single Vision.","series":"smartlife","priceMode":"simple"}]},"clearmind":{"progressive":[{"id":"cmpure","name":"ZEISS ClearMind PRO Progressive Pure","from":2350,"tag":"Basic ClearMind Progressive","why":["ClearMind entry progressive with large clear zones.","Smooth peripheral blur for relaxed vision.","Optimised for digital device use and cognitive load reduction.","For standard frames with 14/16/18 mm fitting heights."],"requirements":["Date of birth","Frame shape and size","Specific corridor: Regular 14mm, Medium 12mm or Short 10mm"],"indices":{"1.50":2350,"1.60":2750,"1.67":3170,"1.74":3800},"pfusion":{"1.50":2850,"1.60":3250,"1.67":3670,"1.74":4300},"iscription":true,"range":"Official power range chart from ZEISS ClearMind PRO Progressive Pure.","series":"clearmind","priceMode":"simple"},{"id":"cmplus","name":"ZEISS ClearMind PRO Progressive Plus","from":2950,"tag":"Good ClearMind Progressive","why":["Larger clear zones than ZEISS Progressive ClearMind Pure when fitted in the near vision zone.","Smooth peripheral blur.","Optimised for digital device use.","Optimised to support cognitive load reduction."],"requirements":["Date of birth","Frame shape and size","Pantoscopic angle","Back vertex distance","FrameFit value"],"indices":{"1.50":2950,"1.60":3440,"1.67":3990,"1.74":4480},"pfusion":{"1.50":3450,"1.60":3940,"1.67":4490,"1.74":4980},"iscription":true,"range":"Official power range chart from ZEISS ClearMind PRO Progressive Plus.","series":"clearmind","priceMode":"simple"},{"id":"cmsuperb","name":"ZEISS ClearMind PRO Progressive Superb","from":3950,"tag":"Better ClearMind Progressive","why":["Larger clear zones than ZEISS Progressive ClearMind Plus when fitted to individual anatomy.","Smooth peripheral blur zones.","Optimised for digital device use.","Optimised to support cognitive load reduction."],"requirements":["Date of birth","Frame shape and size","Pantoscopic angle","Vertex distance","FrameFit value"],"indices":{"1.50":3950,"1.60":4480,"1.67":5030,"1.74":5580},"pfusion":{"1.50":4450,"1.60":4980,"1.67":5530,"1.74":6080},"iscription":true,"range":"Official power range chart from ZEISS ClearMind PRO Progressive Superb.","series":"clearmind","priceMode":"simple"},{"id":"cmindprog","name":"ZEISS ClearMind PRO Progressive Individual 3","from":5250,"tag":"Best Personalised ClearMind Progressive","why":["Truly personalised ClearMind progressive lens design.","Adapts to individual anatomy and special vision needs.","Up to 19% larger vision zones than ZEISS Progressive ClearMind Superb.","Uses ZEISS Intelligence Augmented Design with real-life visual behaviour data."],"requirements":["Date of birth","Frame shape and size","Pantoscopic angle","Wrap angle","Back vertex distance","FrameFit value","Individual anatomy and special vision needs"],"indices":{"1.50":5250,"1.60":5800,"1.67":6550,"1.74":7250},"pfusion":{"1.50":5750,"1.60":6300,"1.67":7050,"1.74":7750},"iscription":true,"range":"Official power range chart from ZEISS ClearMind PRO Progressive Individual 3.","series":"clearmind","priceMode":"simple"}],"digital":[{"id":"cmdig","name":"ZEISS ClearMind PRO Digital Lens","from":1455,"tag":"ClearMind Digital Support","why":["For individuals with blurry vision near or far and increased eye fatigue.","Accommodative support in the lower lens part for relaxed reading.","Optimised for digital device use.","Designed to reduce cognitive load with large clear vision zones."],"requirements":["Date of birth","Frame shape and size"],"indices":{"1.50":1455,"1.60":1790,"1.67":2140,"1.74":2950},"pfusion":{"1.50":1955,"1.60":2290,"1.67":2640,"1.74":3450},"iscription":true,"range":"Official power range chart from ZEISS ClearMind PRO Digital / Asiana.","series":"clearmind","priceMode":"simple"},{"id":"cminddig","name":"ZEISS ClearMind PRO Digital Individual 3","from":2150,"tag":"Best Personalised Digital Support","why":["Individual 3 customisation for ClearMind digital lenses.","Larger clear zones when fitted to individual anatomy.","Accommodative support from +0.50D to +1.25D.","Optimised for digital device use and cognitive load reduction."],"requirements":["Date of birth","Frame shape and size","Pantoscopic angle","FrameFit value","Individual anatomy and special vision needs"],"indices":{"1.50":2150,"1.60":2390,"1.67":2800,"1.74":3270},"pfusion":{"1.50":2650,"1.60":2890,"1.67":3300,"1.74":3770},"iscription":true,"range":"Official power range chart from ZEISS ClearMind PRO Digital Individual 3.","series":"clearmind","priceMode":"simple"}],"single":[{"id":"cmsv","name":"ZEISS ClearMind PRO Single Vision","from":1245,"tag":"ClearMind Single Vision","why":["Extremely clear single vision with reduced peripheral blur.","Up to 48% larger zones of clear vision with no visible blur than ZEISS standard single vision lenses.","Vitalized eyes for all-day comfort.","Reduced mental effort."],"requirements":["Date of birth","Frame shape and size","Pantoscopic angle"],"indices":{"1.50":1245,"1.60":1470,"1.67":1690,"1.74":2340},"pfusion":{"1.50":1745,"1.60":1970,"1.67":2190,"1.74":2840},"iscription":true,"range":"Official power range chart from ZEISS ClearMind PRO Single Vision / Asiana.","series":"clearmind","priceMode":"simple"},{"id":"cmindsv","name":"ZEISS ClearMind PRO Single Vision Individual 3","from":1880,"tag":"Best Personalised Single Vision","why":["Individual 3 single vision customisation.","Considers individual anatomy and special vision needs.","For any frame of choice, adapted to individual anatomy.","Maximises the customized ClearMind lens design."],"requirements":["Date of birth","Frame shape and size","Pantoscopic angle","Wrap angle","Back vertex distance","Individual anatomy and special vision needs"],"indices":{"1.50":1880,"1.60":2130,"1.67":2370,"1.74":3150},"pfusion":{"1.50":2380,"1.60":2630,"1.67":2870,"1.74":3650},"iscription":true,"range":"Official power range chart from ZEISS ClearMind PRO Single Vision Individual 3.","series":"clearmind","priceMode":"simple"}]}};
+const DATA = {"light":{"digital":[{"id":"ldig","series":"light","name":"ZEISS Digital Light 2 3D","from":700,"tag":"Digital Support Lens","why":["Digital support lens.","ADD +0.50 D / +1.00 D.","Comfortable near and device use."],"requirements":["Date of birth","Frame shape and size"],"defaultIndex":"1.50","defaultCoating":"chrome","priceMode":"matrix","prices":{"chrome":{"1.50":700,"1.60":1100,"1.67":1300,"1.74":1950},"platinum":{"1.50":800,"1.60":1200,"1.67":1400,"1.74":2050},"gold":{"1.50":1000,"1.60":1400,"1.67":1600,"1.74":2250}},"photoFusionPrices":{"chrome":{"1.50":1200,"1.60":1600,"1.67":1800,"1.74":2450},"platinum":{"1.50":1300,"1.60":1700,"1.67":1900,"1.74":2550},"gold":{"1.50":1500,"1.60":1900,"1.67":2100,"1.74":2750}},"iscription":true,"range":"Power range popup for ZEISS Digital Light 2 3D."}],"progressive":[{"id":"ld","series":"light","name":"ZEISS Progressive Light 2 D","from":810,"tag":"Entry Light 2 Progressive","why":["Entry Light 2 progressive.","Practical everyday comfort.","Easy progressive adaptation."],"requirements":["Frame shape and size"],"defaultIndex":"1.50","defaultCoating":"chrome","priceMode":"matrix","prices":{"chrome":{"1.50":810,"1.60":1190,"1.67":1560},"platinum":{"1.50":910,"1.60":1290,"1.67":1660},"gold":{"1.50":1110,"1.60":1490,"1.67":1860}},"photoFusionPrices":{"chrome":{"1.50":1310,"1.60":1690,"1.67":2060},"platinum":{"1.50":1410,"1.60":1790,"1.67":2160},"gold":{"1.50":1610,"1.60":1990,"1.67":2360}},"iscription":true,"range":"Power range popup for ZEISS Progressive Light 2 D.","image":"assets/images/bf227a7e0e8c7b5f.png"},{"id":"l3d","series":"light","name":"ZEISS Progressive Light 2 3D","from":1120,"tag":"Wider Clear Area","why":["Wider clear area.","Better everyday comfort.","Smoother viewing experience."],"requirements":["Frame shape and size"],"defaultIndex":"1.50","defaultCoating":"chrome","priceMode":"matrix","prices":{"chrome":{"1.50":1120,"1.60":1520,"1.67":1860,"1.74":2450},"platinum":{"1.50":1220,"1.60":1620,"1.67":1960,"1.74":2550},"gold":{"1.50":1420,"1.60":1820,"1.67":2160,"1.74":2750}},"photoFusionPrices":{"chrome":{"1.50":1620,"1.60":2020,"1.67":2360,"1.74":2950},"platinum":{"1.50":1720,"1.60":2120,"1.67":2460,"1.74":3050},"gold":{"1.50":1920,"1.60":2320,"1.67":2660,"1.74":3250}},"iscription":true,"range":"Power range popup for ZEISS Progressive Light 2 3D.","image":"assets/images/c6e4df07f6cb0c3d.png"},{"id":"l3dv","series":"light","name":"ZEISS Progressive Light 2 3DV","from":1600,"tag":"Widest Light 2 Clear Area","why":["Widest Light 2 clear area.","Better everyday comfort.","Easier adaptation."],"requirements":["Frame shape and size"],"defaultIndex":"1.50","defaultCoating":"chrome","priceMode":"matrix","prices":{"chrome":{"1.50":1600,"1.60":2000,"1.67":2360,"1.74":2750},"platinum":{"1.50":1700,"1.60":2100,"1.67":2460,"1.74":2850},"gold":{"1.50":1900,"1.60":2300,"1.67":2660,"1.74":3050}},"photoFusionPrices":{"chrome":{"1.50":2100,"1.60":2500,"1.67":2860,"1.74":3250},"platinum":{"1.50":2200,"1.60":2600,"1.67":2960,"1.74":3350},"gold":{"1.50":2400,"1.60":2800,"1.67":3160,"1.74":3550}},"iscription":true,"range":"Power range popup for ZEISS Progressive Light 2 3DV.","image":"assets/images/9d2cf93f389a8e01.png"}]},"smartlife":{"progressive":[{"id":"spr","name":"ZEISS SmartLife PRO Progressive Pure","from":2150,"tag":"Today's Connected Lifestyle","why":["Designed for today's connected lifestyle.","Comfortable vision from far to near.","Optimised for digital device use."],"requirements":["Date of birth","Frame shape and size"],"indices":{"1.50":2150,"1.60":2550,"1.67":2910,"1.74":3500},"pfusion":{"1.50":2850,"1.60":3250,"1.67":3410,"1.74":4000},"iscription":true,"range":"Official power range chart from ZEISS SmartLife PRO Progressive Pure.","image":"assets/images/dc211ec7afe46737.png","series":"smartlife","priceMode":"simple"},{"id":"spp","name":"ZEISS SmartLife PRO Progressive Plus","from":2700,"tag":"Frame Height Optimisation","why":["Adds FrameFit+ optimisation.","Corridor optimised according to frame height.","Larger near vision area than Progressive Pure."],"requirements":["Date of birth","Frame shape and size","FrameFit value"],"indices":{"1.50":2700,"1.60":3150,"1.67":3650,"1.74":4100},"pfusion":{"1.50":3400,"1.60":3850,"1.67":4150,"1.74":4500},"iscription":true,"range":"Official power range chart from ZEISS SmartLife PRO Progressive Plus.","image":"assets/images/46fe89d33da4fb43.png","series":"smartlife","priceMode":"simple"},{"id":"sps","name":"ZEISS SmartLife PRO Progressive Superb","from":3600,"tag":"FaceFit Optimisation","why":["Adds FaceFit technology.","Lens customised to your facial anatomy.","Larger clear zones than Progressive Plus."],"requirements":["Date of birth","Frame shape and size","Pantoscopic angle","Vertex distance","FrameFit value"],"indices":{"1.50":3600,"1.60":4100,"1.67":4600,"1.74":5100},"pfusion":{"1.50":4300,"1.60":4800,"1.67":5100,"1.74":5600},"iscription":true,"range":"Official power range chart from ZEISS SmartLife PRO Progressive Superb.","image":"assets/images/602d3d524739f828.png","series":"smartlife","priceMode":"simple"},{"id":"sp3","name":"ZEISS Progressive SmartLife PRO Individual 3","from":4850,"tag":"Intelligence Augmented Design","why":["Uses Intelligence Augmented Design technology.","Best-matched lens using millions of visual behaviour data points.","Personalised for anatomy, visual behaviour and lifestyle.","Choose Balanced, Intermediate or Near vision profile."],"requirements":["Date of birth","Frame shape and size","Pantoscopic angle","Vertex distance","Bow angle","FrameFit value","Vision Profile"],"indices":{"1.50":4850,"1.60":5300,"1.67":6000,"1.74":6600},"pfusion":{"1.50":5550,"1.60":6000,"1.67":6500,"1.74":7100},"iscription":true,"range":"Official power range chart from ZEISS Progressive SmartLife PRO Individual 3.","image":"assets/images/097b6f5f35a1b890.png","series":"smartlife","priceMode":"simple"}],"digital":[{"id":"dsp","name":"ZEISS SmartLife PRO Digital Lens","from":1320,"tag":"Digital Vision Support","why":["Designed for today's connected lifestyle.","Comfortable vision from far to near.","Reduces eye strain during prolonged screen use.","Digital reading support from +0.50 D to +1.25 D."],"requirements":["Date of birth","Frame shape and size"],"indices":{"1.50":1320,"1.60":1650,"1.67":1970,"1.74":2700},"pfusion":{"1.50":2020,"1.60":2350,"1.67":2470,"1.74":3200},"iscription":true,"range":"Official power range chart from ZEISS SmartLife PRO Digital Lens.","series":"smartlife","priceMode":"simple"},{"id":"dp3","name":"ZEISS SmartLife PRO Digital Individual 3","from":1900,"tag":"Fully Personalised Digital Vision Support","why":["Intelligence Augmented Design technology.","Personalised for your anatomy, visual behaviour and lifestyle.","Digital reading support from +0.50 D to +1.25 D.","Natural, comfortable vision throughout the day."],"requirements":["Date of birth","Frame shape and size","Pantoscopic angle","Vertex distance","FrameFit value","Visual Behaviour Profile"],"indices":{"1.50":1900,"1.60":2200,"1.67":2570,"1.74":3000},"pfusion":{"1.50":2600,"1.60":2900,"1.67":3070,"1.74":3500},"iscription":true,"range":"Official power range chart from ZEISS SmartLife PRO Digital<br>Individual 3.","series":"smartlife","priceMode":"simple"}],"single":[{"id":"vsp","name":"ZEISS SmartLife PRO Single Vision","from":1100,"tag":"Everyday Smart Vision","why":["Single vision lens designed for today’s connected lifestyle.","Supports dynamic visual behaviour when switching between distances.","A more advanced everyday single vision option."],"requirements":["Date of birth","Frame shape and size","Pantoscopic angle"],"indices":{"1.50":1100,"1.60":1350,"1.67":1550,"1.74":2140},"pfusion":{"1.50":1800,"1.60":2050,"1.67":2110,"1.74":2640},"iscription":true,"range":"Official power range chart from ZEISS SmartLife PRO Single Vision.","series":"smartlife","priceMode":"simple"},{"id":"vp3","name":"ZEISS SmartLife PRO Single Vision Individual 3","from":1680,"tag":"Fully Personalised Single Vision","why":["Individualised single vision design.","Uses wearer and frame measurements.","Premium single vision comfort for connected, multi-distance lifestyles."],"requirements":["Date of birth","Frame shape and size","Pantoscopic angle","Wrap angle","Back vertex distance"],"indices":{"1.50":1680,"1.60":1950,"1.67":2170,"1.74":2850},"pfusion":{"1.50":2380,"1.60":2650,"1.67":2670,"1.74":3350},"iscription":true,"range":"Official power range chart from ZEISS SmartLife PRO Single Vision<br>Individual 3.","series":"smartlife","priceMode":"simple"}],"young":[{"id":"syp","name":"ZEISS SmartLife Young PRO Single Vision","from":1050,"tag":"Young Wearers","why":["Designed for children and teenagers.","Considers young wearers’ changing anatomy.","A good choice for school, outdoor activity and screen use."],"requirements":["Date of birth","Frame shape and size","Pantoscopic angle"],"indices":{"1.50":1050,"1.60":1280,"1.67":1450,"1.74":2090},"pfusion":{"1.50":1750,"1.60":1980,"1.67":2030,"1.74":2590},"iscription":true,"range":"Official power range chart from ZEISS SmartLife Young PRO Single Vision.","series":"smartlife","priceMode":"simple"}]},"clearmind":{"progressive":[{"id":"cmpure","name":"ZEISS ClearMind PRO Progressive Pure","from":2350,"tag":"Basic ClearMind Progressive","why":["ClearMind entry progressive with large clear zones.","Smooth peripheral blur for relaxed vision.","Optimised for digital device use and cognitive load reduction.","For standard frames with 14/16/18 mm fitting heights."],"requirements":["Date of birth","Frame shape and size","Specific corridor: Regular 14mm, Medium 12mm or Short 10mm"],"indices":{"1.50":2350,"1.60":2750,"1.67":3170,"1.74":3800},"pfusion":{"1.50":2850,"1.60":3250,"1.67":3670,"1.74":4300},"iscription":true,"range":"Official power range chart from ZEISS ClearMind PRO Progressive Pure.","series":"clearmind","priceMode":"simple"},{"id":"cmplus","name":"ZEISS ClearMind PRO Progressive Plus","from":2950,"tag":"Good ClearMind Progressive","why":["Larger clear zones than ZEISS Progressive ClearMind Pure when fitted in the near vision zone.","Smooth peripheral blur.","Optimised for digital device use.","Optimised to support cognitive load reduction."],"requirements":["Date of birth","Frame shape and size","Pantoscopic angle","Back vertex distance","FrameFit value"],"indices":{"1.50":2950,"1.60":3440,"1.67":3990,"1.74":4480},"pfusion":{"1.50":3450,"1.60":3940,"1.67":4490,"1.74":4980},"iscription":true,"range":"Official power range chart from ZEISS ClearMind PRO Progressive Plus.","series":"clearmind","priceMode":"simple"},{"id":"cmsuperb","name":"ZEISS ClearMind PRO Progressive Superb","from":3950,"tag":"Better ClearMind Progressive","why":["Larger clear zones than ZEISS Progressive ClearMind Plus when fitted to individual anatomy.","Smooth peripheral blur zones.","Optimised for digital device use.","Optimised to support cognitive load reduction."],"requirements":["Date of birth","Frame shape and size","Pantoscopic angle","Vertex distance","FrameFit value"],"indices":{"1.50":3950,"1.60":4480,"1.67":5030,"1.74":5580},"pfusion":{"1.50":4450,"1.60":4980,"1.67":5530,"1.74":6080},"iscription":true,"range":"Official power range chart from ZEISS ClearMind PRO Progressive Superb.","series":"clearmind","priceMode":"simple"},{"id":"cmindprog","name":"ZEISS ClearMind PRO Progressive Individual 3","from":5250,"tag":"Best Personalised ClearMind Progressive","why":["Truly personalised ClearMind progressive lens design.","Adapts to individual anatomy and special vision needs.","Up to 19% larger vision zones than ZEISS Progressive ClearMind Superb.","Uses ZEISS Intelligence Augmented Design with real-life visual behaviour data."],"requirements":["Date of birth","Frame shape and size","Pantoscopic angle","Wrap angle","Back vertex distance","FrameFit value","Individual anatomy and special vision needs"],"indices":{"1.50":5250,"1.60":5800,"1.67":6550,"1.74":7250},"pfusion":{"1.50":5750,"1.60":6300,"1.67":7050,"1.74":7750},"iscription":true,"range":"Official power range chart from ZEISS ClearMind PRO Progressive Individual 3.","series":"clearmind","priceMode":"simple"}],"digital":[{"id":"cmdig","name":"ZEISS ClearMind PRO Digital Lens","from":1455,"tag":"ClearMind Digital Support","why":["For individuals with blurry vision near or far and increased eye fatigue.","Accommodative support in the lower lens part for relaxed reading.","Optimised for digital device use.","Designed to reduce cognitive load with large clear vision zones."],"requirements":["Date of birth","Frame shape and size"],"indices":{"1.50":1455,"1.60":1790,"1.67":2140,"1.74":2950},"pfusion":{"1.50":1955,"1.60":2290,"1.67":2640,"1.74":3450},"iscription":true,"range":"Official power range chart from ZEISS ClearMind PRO Digital / Asiana.","series":"clearmind","priceMode":"simple"},{"id":"cminddig","name":"ZEISS ClearMind PRO Digital Individual 3","from":2150,"tag":"Best Personalised Digital Support","why":["Individual 3 customisation for ClearMind digital lenses.","Larger clear zones when fitted to individual anatomy.","Digital reading support from +0.50 D to +1.25 D.","Optimised for digital device use and cognitive load reduction."],"requirements":["Date of birth","Frame shape and size","Pantoscopic angle","FrameFit value","Individual anatomy and special vision needs"],"indices":{"1.50":2150,"1.60":2390,"1.67":2800,"1.74":3270},"pfusion":{"1.50":2650,"1.60":2890,"1.67":3300,"1.74":3770},"iscription":true,"range":"Official power range chart from ZEISS ClearMind PRO Digital Individual 3.","series":"clearmind","priceMode":"simple"}],"single":[{"id":"cmsv","name":"ZEISS ClearMind PRO Single Vision","from":1245,"tag":"ClearMind Single Vision","why":["Extremely clear single vision with reduced peripheral blur.","Up to 48% larger zones of clear vision with no visible blur than ZEISS standard single vision lenses.","Vitalized eyes for all-day comfort.","Reduced mental effort."],"requirements":["Date of birth","Frame shape and size","Pantoscopic angle"],"indices":{"1.50":1245,"1.60":1470,"1.67":1690,"1.74":2340},"pfusion":{"1.50":1745,"1.60":1970,"1.67":2190,"1.74":2840},"iscription":true,"range":"Official power range chart from ZEISS ClearMind PRO Single Vision / Asiana.","series":"clearmind","priceMode":"simple"},{"id":"cmindsv","name":"ZEISS ClearMind PRO Single Vision Individual 3","from":1880,"tag":"Best Personalised Single Vision","why":["Individual 3 single vision customisation.","Considers individual anatomy and special vision needs.","For any frame of choice, adapted to individual anatomy.","Maximises the customized ClearMind lens design."],"requirements":["Date of birth","Frame shape and size","Pantoscopic angle","Wrap angle","Back vertex distance","Individual anatomy and special vision needs"],"indices":{"1.50":1880,"1.60":2130,"1.67":2370,"1.74":3150},"pfusion":{"1.50":2380,"1.60":2630,"1.67":2870,"1.74":3650},"iscription":true,"range":"Official power range chart from ZEISS ClearMind PRO Single Vision Individual 3.","series":"clearmind","priceMode":"simple"}]}};
 
 // ClearMind progressive why-this-lens images (Stable 7.1 content update)
 const CLEARMIND_PROGRESSIVE_WHY_IMAGES = {};
@@ -1901,6 +1908,10 @@ DATA.light.digital.forEach(p => {
 });
 // End Light 2 digital why-this-lens image
 
+DATA.smartlife.young.forEach(p => {
+  if (p.id === "syp") p.image = "assets/images/smartlife_young_pro_lens_diagram.png";
+});
+
 const SERIES_NAMES = {
   light: "ZEISS Progressive Light 2",
   smartlife: "ZEISS SmartLife PRO",
@@ -1929,11 +1940,11 @@ const categoryNames = {
 
 const categorySubs = {
   progressive:"Seamless vision from near to far",
-  digital:"Clear distance vision with added support for screens and close work, suitable for reading additions up to +1.25D.",
+  digital:"Digital reading support from +0.50 D to +1.25 D.",
   single:"Single Vision lenses",
   young:"For young children"
 };
-const LIGHT_2_DIGITAL_ADDITIONS = "Available in +0.50 and +1.00 additions";
+const LIGHT_2_DIGITAL_ADDITIONS = "Available in +0.50 D and +1.00 D additions";
 
 const coatingNames = {
   chrome: "DuraVision Plus Chrome",
@@ -1989,7 +2000,7 @@ function updateVisibleComplimentaryRows(key){
   updateSummaryGrandTotalText();
 }
 
-let compareState = {type:null,items:[]};
+let comparedLensIds = [];
 let comparisonDetailReturn = null;
 let comparisonView = {mode:"family", series:null, category:null};
 let consultationBuilds = [];
@@ -2273,13 +2284,15 @@ function app(title, body){
   const showStickyPrice = state.screen === "detail" && !!state.product;
   const showSeriesSwitcher = !isHome && state.screen !== "detail" && state.screen !== "summary" && state.screen !== "finalCompare";
   const onSeriesPage = state.screen === "categories" || (useWideComparison && comparisonView.mode === "family");
-  const backLabel = state.screen === "detail" && comparisonDetailReturn ? "‹ Comparison" : "‹ Back";
+  let backLabel = "‹ Back";
+  if(useWideComparison && (comparisonView.mode === "family" || !state.category)) backLabel = "‹ Back to categories";
+  if(state.screen === "detail" && comparisonDetailReturn) backLabel = "‹ Comparison";
 
   // Final refinement: Hero page stays clean. Every inner screen gets Home + Back.
   const header = !isHome ? `
       <div class="nav-final">
         <div class="nav-home" onclick="renderHome()">⌂ Home</div>
-        <div class="nav-back" onclick="goBack()">${backLabel}</div>
+        <button type="button" class="nav-back" onclick="goBack()">${backLabel}</button>
       </div>` : ``;
 
   const switcher = showSeriesSwitcher ? `
@@ -2316,6 +2329,10 @@ function heroBanner(seriesId){
 function seriesData(){ return DATA[state.series] || {}; }
 function allProducts(){ return Object.values(DATA).flatMap(series => Object.values(series).flat()); }
 function findProduct(id){ return allProducts().find(p => p.id === id); }
+function productCategory(product){
+  const group = Object.entries(DATA[product.series]).find(([,products]) => products.includes(product));
+  return group?.[0];
+}
 function fromPrice(p){
   if(p.priceMode === "matrix"){
     return Math.min(...Object.values(p.prices[p.defaultCoating]).filter(v => v != null));
@@ -2916,6 +2933,7 @@ function openSmartLifeYoungSubHeroInfo(event){
 function renderCategories(seriesId){
   if(seriesId) state.series = seriesId;
   state.screen = "categories";
+  state.category = null;
   const catsAvailable = Object.keys(seriesData());
   const visible = catsAvailable;
 
@@ -2937,53 +2955,41 @@ function productDesignHeader(p){
   return `<div class="product-name">${p.name}<span class="range-icon" onclick="openRange(event,'${p.id}')">ⓘ</span></div><div class="comfort-stars">${comfortStars(p.id)}</div>`;
 }
 
-// Family comparisons do not populate the manual cross-series selection.
-function prepareComparisonType(category){
-  if(compareState.type && compareState.type !== category && compareState.items.length){
-    if(!window.confirm(`Start a ${categoryNames[category]} comparison? This will clear your ${categoryNames[compareState.type]} selections.`)) return false;
-    compareState.items.forEach(forgetComparedLens);
-    compareState = {type:null,items:[]};
-  }
-  return true;
-}
-
 function renderProducts(category){
-  if(!prepareComparisonType(category)) return;
   comparisonDetailReturn = null;
   comparisonView = {mode:"family",series:state.series,category};
   renderComparison();
 }
 
 
-function compareCardAction(p, category){
-  const selected = compareState.items.includes(p.id);
+function compareCardAction(p){
+  const selected = comparedLensIds.includes(p.id);
   const name = escapeLabelHtml(p.name).replace(/"/g,"&quot;");
   const label = selected ? `Remove ${name} from comparison` : `Add ${name} to comparison`;
   return `
     <button type="button" class="compare-card-action${selected ? " is-selected" : ""}"
       data-compare-pick="${p.id}" aria-label="${label}" title="${selected ? 'Remove from comparison' : 'Add to comparison'}"
-      onclick="toggleCompare(event,'${p.id}','${category}')">
+      onclick="toggleCompare(event,'${p.id}')">
       <span aria-hidden="true">${selected ? "×" : "+ Compare"}</span>
     </button>
   `;
 }
 
 function compareLaunchButton(){
-  const count = compareState.items.length;
+  const count = comparedLensIds.length;
   if(!count) return "";
   return `<button type="button" class="series-compare-launch" onclick="renderCompareSelected()" ${count < 2 ? "disabled" : ""}>Compare (${count})</button>`;
 }
 
-function toggleCompare(event, productId, category){
+function toggleCompare(event, productId){
   if(event) event.stopPropagation();
-  if(!prepareComparisonType(category)) return;
 
-  if(compareState.items.includes(productId)){
+  if(comparedLensIds.includes(productId)){
     removeComparedLens(productId);
   } else {
-    if(compareState.items.length >= MAX_GENERAL_COMPARISONS){ showBuildToast('Select up to five lenses'); return; }
-    if(!compareState.type) compareState.type = category;
-    compareState.items.push(productId);
+    if(comparedLensIds.length >= MAX_GENERAL_COMPARISONS){ showBuildToast('Select up to five lenses'); return; }
+    if(!findProduct(productId)) return;
+    comparedLensIds.push(productId);
   }
 
   refreshFairComparison();
@@ -2993,21 +2999,15 @@ function toggleCompare(event, productId, category){
   }
 }
 
-function removeComparedLensOrder(id){
-  for(const [key,ids] of fairOrders) if(key.startsWith('selected:')) fairOrders.set(key,ids.filter(x=>x!==id));
-}
-function forgetComparedLens(id){
-  delete fairOverrides[id];
-  removeComparedLensOrder(id);
-}
 function removeComparedLens(id){
-  removeComparedLensOrder(id);
-  compareState.items=compareState.items.filter(x=>x!==id);
-  if(!compareState.items.length) compareState.type=null;
+  const order = fairOrders.get('selected');
+  if(order) fairOrders.set('selected',order.filter(productId => productId !== id));
+  comparedLensIds = comparedLensIds.filter(productId => productId !== id);
 }
 function clearCompare(){
-  compareState.items.forEach(forgetComparedLens);
-  compareState = {type:null,items:[]};
+  for(const id of comparedLensIds) delete fairOverrides[id];
+  comparedLensIds = [];
+  fairOrders.delete('selected');
   closeFairSettings();
   refreshFairComparison();
 }
@@ -3031,9 +3031,9 @@ window.addEventListener('resize', () => {
 });
 
 function renderCompareSelected(){
-  if(compareState.items.length < 2) return;
-  if(!state.series) state.series = findProduct(compareState.items[0]).series;
-  comparisonView = {mode:"selected",series:state.series,category:compareState.type};
+  if(comparedLensIds.length < 2) return;
+  if(!state.series) state.series = findProduct(comparedLensIds[0]).series;
+  comparisonView = {mode:"selected",series:state.series,category:state.category};
   renderComparison();
 }
 
@@ -3061,18 +3061,23 @@ function fairEffective(p){return fairOverrides[p.id]?.config || fairConfig;}
 function fairQuote(p,c=fairEffective(p)){
   if(!fairSupported(p,c)) return null;
   const old=state;
-  try {state={...old,product:p.id,series:p.series};fairApply(p,c,fairOverrides[p.id]?.comp || {});return {lens:total(),grand:summaryGrandTotal(),lines:currentPriceLines(p)};}
+  try {state={...old,product:p.id,series:p.series,category:productCategory(p)};fairApply(p,c,fairOverrides[p.id]?.comp || {});return {lens:total(),grand:summaryGrandTotal(),lines:currentPriceLines(p)};}
   finally {state=old;}
 }
-function fairLinked(){return fairProducts.filter(p=>!fairOverrides[p.id]);}
+function fairLinked(){
+  const products = new Set([...fairProducts,...comparedLensIds.map(findProduct)]);
+  return Array.from(products).filter(p => p && !fairOverrides[p.id]);
+}
 function applyCommonFairCoating(category){
+  const linked = fairLinked();
   const configurations = Object.keys(coatingNames).map(coating => ({...fairConfig,coating}));
   const hasCompatibleCoating = p => configurations.some(config => fairSupported(p,config));
-  const needsFallback = fairLinked().some(p => !fairSupported(p,fairConfig) && hasCompatibleCoating(p));
+  const needsFallback = linked.some(p => !fairSupported(p,fairConfig) && hasCompatibleCoating(p));
   if(!needsFallback) return;
 
-  // Compare the same index and options across every series that offers this lens type.
-  const products = Object.values(DATA).flatMap(series => series[category] || []).filter(hasCompatibleCoating);
+  // Price the same index and options across the series and any linked comparison lenses.
+  const sameCategory = Object.values(DATA).flatMap(series => series[category] || []);
+  const products = [...new Set([...sameCategory,...linked])].filter(hasCompatibleCoating);
   let lowestPrice = Infinity;
   let cheapest = null;
   for(const config of configurations){
@@ -3115,7 +3120,12 @@ function fairTogglePanel(){fairExpanded=!fairExpanded;refreshFairComparison();}
 function refreshFairComparison(){const y=window.scrollY;renderComparison();const content=document.getElementById('fairSettingsContent');if(content)content.innerHTML=fairPanel(true,true);window.scrollTo(0,y);requestAnimationFrame(()=>window.scrollTo(0,y));}
 function fairCustom(id){
   const p=findProduct(id); if(!p) return;
-  if(fairOverrides[id]){delete fairOverrides[id];refreshFairComparison();return;}
+  if(fairOverrides[id]){
+    if(!fairSupported(p,fairConfig)){showBuildToast('Choose compatible shared settings before linking this lens.');return;}
+    delete fairOverrides[id];
+    refreshFairComparison();
+    return;
+  }
   const c=fairSupported(p,fairConfig)?fairConfig:fairDefault(p);
   if(!fairSupported(p,fairConfig)&&!window.confirm('Shared settings are unavailable. Start this custom lens with its default configuration?')) return;
   fairOverrides[id]={config:fairClone(c),comp:{}};
@@ -3124,7 +3134,7 @@ function fairCustom(id){
 function fairPanel(expanded=fairExpanded,inOverlay=false){
   const c=fairConfig, missing=fairLinked().filter(p=>!fairSupported(p,c));
   const values=['1.50','1.60','1.67','1.74'].map(x=>[x,x]);
-  const clearSelection = expanded && compareState.items.length
+  const clearSelection = expanded && comparedLensIds.length
     ? '<button type="button" class="fair-selection-clear" onclick="clearCompare()">Clear selection</button>'
     : '';
   return `<section class="fair-panel"><div class="fair-panel-top">${inOverlay?'<strong class="fair-overlay-title">Shared configuration</strong>':`<button class="fair-link" onclick="fairTogglePanel()" aria-expanded="${expanded}">Shared configuration ${expanded?'▴':'▾'}</button>`}${clearSelection}<div class="fair-frame-utility"><span>Frame</span><button type="button" class="fair-frame-value" onclick="openFramePad(event)" aria-label="${framePrice?'Change frame price '+money(framePrice):'Add frame price'}">${framePrice?money(framePrice):'+ Add'}</button>${framePrice?'<button type="button" class="fair-frame-clear" onclick="clearFramePrice(event)" aria-label="Clear frame price" title="Clear frame price">Clear</button>':''}</div></div>
@@ -3143,7 +3153,7 @@ function captureFairDetail(){
 
 // R11: order is presentation state, keyed by comparison context; product IDs own configurations.
 let fairOrders = new Map(), fairDrag = null;
-function fairOrderKey(){return comparisonView.mode==='family' ? 'family:'+state.series+':'+state.category : 'selected:'+compareState.type;}
+function fairOrderKey(){return comparisonView.mode==='family' ? 'family:'+state.series+':'+state.category : 'selected';}
 function fairOrdered(products){
   const previous = fairOrders.get(fairOrderKey()) || [];
   const byId = new Map(products.map(p => [p.id, p]));
@@ -3164,14 +3174,19 @@ function beginFairDrag(e){if(!e.isPrimary||e.button!==0||fairDrag)return;const h
 function moveFairDrag(e){const d=fairDrag;if(!d||e.pointerId!==d.pointer)return;if(!d.active){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<7)return;d.active=true;d.source.classList.add('reorder-source');d.ghost=document.createElement('div');d.ghost.className='reorder-ghost';d.ghost.textContent=findProduct(d.id).name;document.body.appendChild(d.ghost);}e.preventDefault();d.ghost.style.left=e.clientX+'px';d.ghost.style.top=e.clientY+'px';const group=d.source.parentElement;const cells=[...group.children].filter(el=>el.dataset.fairColumn);const hit=cells.find(el=>{const r=el.getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&(group.classList.contains('fair-sticky')||e.clientY>=r.top&&e.clientY<=r.bottom);});if(d.target!==hit){d.target?.classList.remove('reorder-target');d.target=hit;if(hit!==d.source)hit?.classList.add('reorder-target');}}
 function endFairDrag(e,commit){const d=fairDrag;if(!d||e.pointerId!==d.pointer)return;fairDrag=null;d.source.classList.remove('reorder-source');d.target?.classList.remove('reorder-target');d.ghost?.remove();if(d.handle.hasPointerCapture(e.pointerId))d.handle.releasePointerCapture(e.pointerId);if(commit&&d.active&&d.target)reorderFair(d.id,d.target.dataset.fairColumn);}
 
-function comparisonCardHeading(p, category, canReorder){
-  const series = p.id === 'ldig' ? 'Digital Light 2'
+function comparisonCardHeading(p, canReorder, showCategory){
+  const category = productCategory(p);
+  const categoryName = categoryNames[category];
+  const series = p.series === 'clearmind' && (category === 'digital' || category === 'progressive') ? `ClearMind PRO ${categoryName}`
+    : p.id === 'ldig' ? 'Digital Light 2'
     : p.id === 'syp' ? 'SmartLife Young PRO'
     : p.series === 'clearmind' ? 'ClearMind PRO' : SERIES_BUTTON_LABELS[p.series];
-  const model = p.name.replace(/^ZEISS /, '').replace(series, '')
+  const model = p.id === 'cmdig' ? 'Superb' : p.name.replace(/^ZEISS /, '').replace(series, '')
     .replace(/\b(?:Progressive|Digital|Single Vision)\b/, '').trim().replace(/\s+/g, ' ');
   const name = escapeLabelHtml(p.name).replace(/"/g, '&quot;');
-  const design = escapeLabelHtml(model === 'Lens' || !model ? categoryNames[category] : model)
+  let designName = model === 'Lens' || !model ? categoryName : model;
+  if(showCategory && designName !== categoryName && !series.includes(categoryName)) designName = `${categoryName} ${designName}`;
+  const design = escapeLabelHtml(designName)
     .replace('Individual 3', 'Individual&nbsp;3');
 
   return `
@@ -3185,24 +3200,29 @@ function comparisonCardHeading(p, category, canReorder){
       <div class="compare-card-tools">
         ${canReorder ? fairHandle(p) : ''}
         ${productInfoIconHtml(p)}
-        ${compareCardAction(p,category)}
+        ${compareCardAction(p)}
       </div>
     </div>`;
 }
 
 function renderComparison(){
-  if(comparisonView.mode === "selected" && !compareState.items.length){
-    comparisonView = {mode:"family",series:state.series,category:state.category};
+  if(!state.series){ renderHome(); return; }
+  if(comparisonView.mode === "selected" && !comparedLensIds.length){
+    if(state.category) renderProducts(state.category);
+    else renderCategories();
+    return;
   }
   const family = comparisonView.mode === "family";
-  const category = family ? comparisonView.category : compareState.type;
-  if(!category || !state.series){ renderHome(); return; }
-  state.screen = "compare";
-  state.category = category;
   const products = family
-    ? (seriesData()[category] || [])
-    : compareState.items.map(id => findProduct(id)).filter(Boolean).slice(0,MAX_GENERAL_COMPARISONS);
+    ? (seriesData()[comparisonView.category] || [])
+    : comparedLensIds.map(findProduct).filter(Boolean);
   if(!products.length){ renderCategories(); return; }
+  state.screen = "compare";
+  if(family) state.category = comparisonView.category;
+  const category = productCategory(products[0]);
+  const mixedCategories = !family && products.some(p => productCategory(p) !== category);
+  const comparisonLabel = mixedCategories ? 'Lens' : categoryNames[category];
+  const comparisonHeading = `${comparisonLabel}${mixedCategories || category === 'young' ? '' : ' Lens'} Comparison`;
   fairProducts=products;
   if(!fairConfig){
     fairConfig=fairDefault(products[0]);
@@ -3213,7 +3233,7 @@ function renderComparison(){
       }
     }
   }
-  applyCommonFairCoating(category);
+  applyCommonFairCoating(mixedCategories ? null : category);
   const selected = fairOrdered(products);
   fairProducts=selected;
   const singleProduct = selected.length === 1;
@@ -3221,15 +3241,15 @@ function renderComparison(){
     <div class="fair-sticky" style="--compare-count:${selected.length}">
       <div class="fair-sticky-toolbar"><button type="button" class="fair-settings-utility" onclick="openFairSettings()" aria-label="Open shared configuration" title="Shared configuration"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/><path d="M10 3h4l.6 2.3 1.5.9 2.3-.7 2 3.5-1.7 1.6v1.8l1.7 1.6-2 3.5-2.3-.7-1.5.9L14 21h-4l-.6-2.3-1.5-.9-2.3.7-2-3.5 1.7-1.6v-1.8L3.6 9l2-3.5 2.3.7 1.5-.9z"/></svg></button></div>
       ${selected.map(p => `
-        <div class="fair-sticky-cell${compareState.items.includes(p.id) ? ' is-compared' : ''}" data-fair-column="${p.id}">
-          ${comparisonCardHeading(p,category,true)}
+        <div class="fair-sticky-cell${comparedLensIds.includes(p.id) ? ' is-compared' : ''}" data-fair-column="${p.id}">
+          ${comparisonCardHeading(p,true,mixedCategories)}
         </div>
       `).join('')}
     </div>`;
   const cards = selected.map(p => `
-    <div class="compare-card${compareState.items.includes(p.id) ? ' is-compared' : ''}" data-fair-column="${p.id}">
+    <div class="compare-card${comparedLensIds.includes(p.id) ? ' is-compared' : ''}" data-fair-column="${p.id}">
       ${singleProduct ? '<div class="compare-single-main">' : ''}
-      <div class="compare-name">${comparisonCardHeading(p,category,!singleProduct)}</div>
+      <div class="compare-name">${comparisonCardHeading(p,!singleProduct,mixedCategories)}</div>
       <div class="compare-stars">${comfortStars(p.id)}</div>
       ${p.image ? `<div class="compare-image-stage compare-image-link" role="button" tabindex="0" aria-label="Open ${p.name} menu" onclick="openProductFromComparison('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openProductFromComparison('${p.id}')}"><img src="${p.image}" alt="${p.name}"></div>` : ``}
       ${fairCardPrice(p)}
@@ -3241,7 +3261,7 @@ function renderComparison(){
       ${singleProduct ? '</div>' : ''}
     </div>
   `).join("");
-  app(`${family ? SERIES_NAMES[state.series] + " · " : "Compare "}${categoryNames[category]}`, heroBanner() + `<h2 class="fair-heading">${categoryNames[category]} Comparison</h2>` + fairPanel() + stickyNames + `<div class="compare-grid${singleProduct ? ' compare-single' : ''}" style="--compare-count:${selected.length}">${cards}</div>`);
+  app(`${family ? SERIES_NAMES[state.series] + " · " : "Compare "}${comparisonLabel}`, heroBanner() + `<h2 class="fair-heading">${comparisonHeading}</h2>` + fairPanel() + stickyNames + `<div class="compare-grid${singleProduct ? ' compare-single' : ''}" style="--compare-count:${selected.length}">${cards}</div>`);
   if(!singleProduct) alignCompareSections();
 }
 
@@ -3280,11 +3300,11 @@ function openProduct(id, fromComparison=false){
       category: state.category,
       scrollY: window.scrollY || document.documentElement.scrollTop || 0
     };
-    state.series = p.series;
-    state.category = comparisonView.category || state.category;
   } else {
     comparisonDetailReturn = null;
   }
+  state.series = p.series;
+  state.category = productCategory(p);
   state.screen = "detail";
   state.product = id;
   state.index = p.defaultIndex || "1.50";
@@ -4475,13 +4495,12 @@ function closePopup(){
 
 
 function switchSeries(series){
-  const category = state.category || compareState.type;
+  const category = state.category;
   state.series = series;
   state.product = null;
   if(category && (seriesData()[category] || []).length){
     renderProducts(category);
   } else {
-    state.category = null;
     renderCategories(series);
   }
 }
@@ -4497,7 +4516,8 @@ function closeHomeReset(){
 }
 
 function requestNewConsultation(){
-  if(window.confirm('Start a new consultation? This clears temporary selections and saved alternatives.')) startNewConsultation();
+  startNewConsultation();
+  showBuildToast("refreshing");
 }
 function startNewConsultation(){
   closeHomeReset();
@@ -4513,7 +4533,7 @@ function startNewConsultation(){
   photoColourOpen = false; summaryPhotoColourOpen = false; finalPhotoColourOpenBuildId = null;
   preserveSummaryScrollOnce = false;
   state = {screen:"home",series:null,category:null,product:null,index:"1.50",coating:null,options:{},complimentaryOptions:{}};
-  compareState = {type:null,items:[]};
+  comparedLensIds = [];
   comparisonDetailReturn = null;
   comparisonView = {mode:"family",series:null,category:null};
   lastStickyTotalText = "";
@@ -4531,7 +4551,7 @@ function goBack(){
   if(state.screen === "summary"){ state.screen="detail"; renderDetail(); return; }
   if(state.screen === "finalCompare"){ renderStickyFooter(); state.screen="detail"; if(state.product){ renderDetail(); } else { renderHome(); } return; }
   if(state.screen === "compare"){
-    if(comparisonView.mode === "selected") renderProducts(state.category);
+    if(comparisonView.mode === "selected" && state.category) renderProducts(state.category);
     else renderCategories();
     return;
   }
