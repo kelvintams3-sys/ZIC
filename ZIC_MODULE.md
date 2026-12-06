@@ -212,7 +212,7 @@ Before changing ZIC:
 2. State whether any additional files or screenshots are required.
 3. Preserve every unrelated feature, price, image, PDF and interaction.
 4. For requested visual changes, obtain mockup approval before coding when instructed.
-5. Make the smallest necessary change.
+5. Make the smallest necessary change. Do not add wording, labels or changes the user did not request.
 6. Verify the final ZIP itself, not only the working folder.
 7. Confirm file count and identify every changed file.
 8. Test on the target iPad layout where the change affects touch, Apple Pencil, Bluetooth or portrait spacing.
