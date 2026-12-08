@@ -1141,6 +1141,20 @@ color:white;
 
 
 /* RC18 Print module controls */
+.summary-engraving{border-top:1px solid var(--line);padding:12px 0}
+.summary-engraving label{display:block;margin-bottom:6px;font-size:16px;font-weight:700}
+.summary-engraving-entry{position:relative}
+.summary-engraving-entry input{
+  box-sizing:border-box;width:100%;min-height:44px;padding:8px 60px 8px 12px;
+  border:1px solid #94a3b8;border-radius:8px;background:#fff;color:var(--ink);
+  font:inherit;font-size:18px;font-weight:700;scroll-margin-block:64px;
+}
+.summary-engraving-entry input:focus{outline:2px solid var(--ios);outline-offset:-1px}
+.summary-engraving-count{
+  position:absolute;right:12px;top:50%;transform:translateY(-50%);pointer-events:none;
+  color:#475569;font-size:14px;font-variant-numeric:tabular-nums;
+}
+.summary-engraving-hint{display:block;margin-top:5px;color:#475569;font-size:14px}
 .summary-print-row{display:flex;justify-content:flex-end;border-top:1px solid var(--line);padding:20px 0 0;margin-top:4px}
 .summary-print-btn{appearance:none;border:0;border-radius:12px;background:#0b347d;color:#fff;font-weight:800;font-size:18px;padding:12px 28px;cursor:pointer}
 .summary-print-btn:active{transform:scale(.98)}
@@ -1958,6 +1972,8 @@ const VISION_PROFILE_DESCRIPTIONS = {
   Near: "For longer periods of close-up work, such as reading or detailed handwork."
 };
 const consultationVisionProfiles = new Map();
+const consultationEngravings = new Map();
+const SUMMARY_ENGRAVING_LIMIT = 5;
 function ensureComplimentaryOptions(){
   if(!state.complimentaryOptions) state.complimentaryOptions = {};
   return state.complimentaryOptions;
@@ -3901,6 +3917,30 @@ function labelMoney(n){
   return "RM" + val.toLocaleString("en-MY");
 }
 
+function normalizeSummaryEngraving(value){
+  return value.replace(/[^A-Za-z0-9]/g, "").slice(0, SUMMARY_ENGRAVING_LIMIT).toUpperCase();
+}
+
+function updateSummaryEngraving(event){
+  if(event.isComposing) return;
+  const input = event.currentTarget;
+  const value = normalizeSummaryEngraving(input.value);
+  if(input.value !== value){
+    const caret = normalizeSummaryEngraving(input.value.slice(0, input.selectionStart)).length;
+    input.value = value;
+    input.setSelectionRange(caret, caret);
+  }
+  if(value) consultationEngravings.set(state.product, value);
+  else consultationEngravings.delete(state.product);
+  document.getElementById("summaryEngravingCount").textContent = `${value.length}/${SUMMARY_ENGRAVING_LIMIT}`;
+}
+
+function finishSummaryEngraving(event){
+  if(event.key !== "Enter" || event.isComposing) return;
+  event.preventDefault();
+  event.currentTarget.blur();
+}
+
 function labelCategoryText(){
   const map = {
     progressive: "Progressive",
@@ -4083,6 +4123,7 @@ function tsplLabelSpecLines(){
 function buildLensSummaryTSPL(){
   const p = selectedProduct();
   const hasFrame = framePrice !== null && Number(framePrice) > 0;
+  const engraving = consultationEngravings.get(p?.id) || "";
   const cmd = [];
   cmd.push("SIZE 40 mm,60 mm");
   cmd.push("GAP 2 mm,0 mm");
@@ -4096,6 +4137,8 @@ function buildLensSummaryTSPL(){
   const valueRightX = 306;
   const charW = 12;
   const gap = 34;
+  // Recover space from the rules while preserving text spacing on engraved labels.
+  const ruleGap = engraving ? 18 : gap;
   let y = 18;
 
   const text = (line) => {
@@ -4107,7 +4150,7 @@ function buildLensSummaryTSPL(){
   const rule = () => {
     // Native TSPL horizontal rule. Same width every time; no dash spacing variance.
     cmd.push('BAR ' + x + ',' + (y + 9) + ',300,2');
-    y += gap;
+    y += ruleGap;
   };
   const priceRow = (label, amount) => {
     const value = "RM " + String(Math.round(Number(amount) || 0));
@@ -4134,6 +4177,30 @@ function buildLensSummaryTSPL(){
     priceRow("Total", summaryGrandTotal());
   }else{
     priceRow("Lens Price", total());
+  }
+
+  if(engraving){
+    // 40 × 60 mm stock at 8 dots/mm. The footer spans 32.5 mm and clears the bottom by 18 dots.
+    const boxTop = 418;
+    const boxSize = 44;
+    const boxGap = 10;
+    const border = 2;
+    const textHeight = 24;
+    for(let slot = 0; slot < SUMMARY_ENGRAVING_LIMIT; slot++){
+      const left = 30 + slot * (boxSize + boxGap);
+      const right = left + boxSize - border;
+      const bottom = boxTop + boxSize - border;
+      cmd.push(`BAR ${left},${boxTop},${boxSize},${border}`);
+      cmd.push(`BAR ${left},${bottom},${boxSize},${border}`);
+      cmd.push(`BAR ${left},${boxTop},${border},${boxSize}`);
+      cmd.push(`BAR ${right},${boxTop},${border},${boxSize}`);
+      const character = engraving[slot];
+      if(character){
+        const textX = left + (boxSize - charW) / 2;
+        const textY = boxTop + (boxSize - textHeight) / 2;
+        cmd.push(`TEXT ${textX},${textY},"${font}",0,1,1,"${character}"`);
+      }
+    }
   }
 
   cmd.push("PRINT 1,1");
@@ -4193,10 +4260,10 @@ async function d520WriteChunks(characteristic, text){
 
 async function printLensSummary(){
   try{
+    const tspl = buildLensSummaryTSPL();
     labelToast("Connecting printer...");
     const channels = await d520GetPrinterChannels();
 
-    const tspl = buildLensSummaryTSPL();
     console.log("D520 TSPL LABEL:\\n" + tspl);
 
     labelToast("Sending label...");
@@ -4222,6 +4289,7 @@ function renderSummary(keepSummaryPhotoPickerOpen=false){
   state.screen = "summary";
   if(!keepSummaryPhotoPickerOpen) summaryPhotoColourOpen = false;
   const p = selectedProduct();
+  const engraving = consultationEngravings.get(p.id) || "";
   const coatingText = p.priceMode === "matrix"
     ? coatingNames[state.coating]
     : (state.options.goldCoating ? "DuraVision Plus Gold" : "DuraVision Plus Platinum");
@@ -4263,6 +4331,17 @@ function renderSummary(keepSummaryPhotoPickerOpen=false){
       ${optionSummaryHtml}
       ${frameRowHtml()}
       <div class="summary-line"><div><b>Grand Total</b></div><div id="summaryGrandTotalAmount"><b>${money(summaryGrandTotal())}</b></div></div>
+      <div class="summary-engraving">
+        <label for="summaryEngraving">Lens engraving (optional)</label>
+        <div class="summary-engraving-entry">
+          <input id="summaryEngraving" type="text" value="${engraving}" inputmode="text"
+            autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done"
+            aria-describedby="summaryEngravingHint summaryEngravingCount" oninput="updateSummaryEngraving(event)"
+            oncompositionend="updateSummaryEngraving(event)" onkeydown="finishSummaryEngraving(event)">
+          <span class="summary-engraving-count" id="summaryEngravingCount">${engraving.length}/${SUMMARY_ENGRAVING_LIMIT}</span>
+        </div>
+        <small class="summary-engraving-hint" id="summaryEngravingHint">Up to ${SUMMARY_ENGRAVING_LIMIT} letters or numbers</small>
+      </div>
       <div class="summary-print-row"><button class="summary-print-btn" type="button" onclick="printLensSummary()">Print</button></div>
     </div>
     ${summaryWhyHtml(p, coatingText)}
@@ -4336,6 +4415,7 @@ function startNewConsultation(){
   document.getElementById('buildToast')?.remove();
   framePrice = null; frameDraft = '';
   consultationVisionProfiles.clear();
+  consultationEngravings.clear();
   fairConfig=null; fairOverrides={}; fairExpanded=true; fairProducts=[]; fairOrders.clear();
   photoColourOpen = false; summaryPhotoColourOpen = false;
   preserveSummaryScrollOnce = false;
