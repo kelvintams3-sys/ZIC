@@ -1305,8 +1305,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   background:none;overflow:visible;pointer-events:none;z-index:2147483000;
 }
 .engr-top::backdrop{background:none;pointer-events:none}
-/* Quote row: "Lens engraving", then "Add name" or a small clear lens with the
-   name as a faint hairline etch that glints as light passes over it, plus "Edit". */
+/* Quote row: "Lens engraving", then "Complimentary ›" or a small clear lens with the
+   name as a faint hairline etch that glints as light passes over it. */
 .summary-engraving{padding:6px 0}
 .summary-engraving-row{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px}
 .summary-engraving-label{font-size:13px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#334155}
@@ -1338,11 +1338,20 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @keyframes engr-glint-once{0%,100%{color:rgba(100,116,139,.46);text-shadow:0 1px 0 rgba(255,255,255,.95),0 -.5px 0 rgba(51,65,85,.22),0 0 3px rgba(255,255,255,.9)}45%{color:rgba(71,85,105,.88);text-shadow:0 1px 0 #fff,0 -.5px 0 rgba(51,65,85,.3),0 0 7px #fff,0 0 2px #fff}}
 .summary-engraving-row #summaryEngravingSlots .summary-engraving-impact,
 .summary-engraving-row #summaryEngravingSlots .summary-engraving-halo{display:none}
+/* Empty: the whole row is the tap target (the button's ::after stretches over it).
+   Filled: only the lens is the tap target. */
+.summary-engraving-row{position:relative}
 .summary-engraving-row .summary-engraving-slots.is-empty{
-  min-height:44px;padding:0 4px;border:0;border-radius:8px;background:none;
-  color:#0b347d;font-size:16px;font-weight:600;
+  position:static;min-height:44px;padding:0;border:0;border-radius:0;background:none;
+  color:#64748b;font-size:15px;font-weight:500;letter-spacing:.01em;
 }
-.summary-engraving-row .summary-engraving-slots.is-empty:active{background:#eef3fa}
+.summary-engraving-row .summary-engraving-slots.is-empty::after{
+  content:"";position:absolute;inset:0 -8px;border-radius:10px;transition:background .15s ease;
+}
+.summary-engraving-row .summary-engraving-slots.is-empty:active::after{background:rgba(15,23,42,.05)}
+.summary-engraving-row .summary-engraving-slots.is-empty:focus{outline:none}
+.summary-engraving-row .summary-engraving-slots.is-empty:focus-visible::after{box-shadow:0 0 0 2px #0b347d}
+.summary-engraving-chevron{display:inline-block;margin-left:8px;font-size:20px;font-weight:300;line-height:1;color:#94a3b8;transform:translateY(-1px)}
 @media (prefers-reduced-motion: reduce){
   .summary-engraving-row #summaryEngravingSlots::before,
   .summary-engraving-row #summaryEngravingSlots .summary-engraving-character{animation:none!important}
@@ -2218,6 +2227,7 @@ const VISION_PROFILE_DESCRIPTIONS = {
 };
 const consultationVisionProfiles = new Map();
 const consultationEngravings = new Map();
+const ENGRAVING_KEY = "quote"; // one engraving per quote: it stays when the lens product changes; a page refresh clears it
 let stopSummaryEngravingReturn = null;
 const SUMMARY_ENGRAVING_LIMIT = 5;
 function ensureComplimentaryOptions(){
@@ -4199,8 +4209,8 @@ function paintSummaryEngraving(editor, value, cursor){
 }
 
 function setSummaryEngraving(editor, value, cursor){
-  if(value) consultationEngravings.set(state.product, value);
-  else consultationEngravings.delete(state.product);
+  if(value) consultationEngravings.set(ENGRAVING_KEY, value);
+  else consultationEngravings.delete(ENGRAVING_KEY);
   paintSummaryEngraving(editor, value, cursor);
 }
 
@@ -4216,12 +4226,12 @@ function openSummaryEngravingKeypad(editor, cursor){
     slot.classList.remove("is-unlit", "is-awaiting-engraving");
   });
   editor.querySelector("#summaryEngravingSlots").setAttribute("aria-expanded", "true");
-  paintSummaryEngraving(editor, consultationEngravings.get(state.product) || "", cursor);
+  paintSummaryEngraving(editor, consultationEngravings.get(ENGRAVING_KEY) || "", cursor);
 }
 
 function chooseSummaryEngravingSlot(event){
   const editor = event.currentTarget.closest(".summary-engraving");
-  const value = consultationEngravings.get(state.product) || "";
+  const value = consultationEngravings.get(ENGRAVING_KEY) || "";
   const chosenSlot = event.currentTarget.id === "summaryEngravingPicker" ? event.target.closest("[data-engraving-slot]") : null;
   const cursor = chosenSlot ? Math.min(+chosenSlot.dataset.engravingSlot, value.length) : value.length;
   openSummaryEngravingKeypad(editor, cursor);
@@ -4244,7 +4254,7 @@ function engravingMotionOK(){
   return !window.matchMedia("(prefers-reduced-motion: reduce)").matches && Boolean(document.body.animate);
 }
 
-function engravingTone(freq, {at = 0, dur = .14, vol = .04, type = "sine", from = .82, force = false} = {}){
+function engravingTone(freq, {at = 0, dur = .14, vol = .04, type = "sine", from = .82, force = false, cutoff = 0} = {}){
   if(!ENGRAVING_SOUND && !force) return;
   try{
     const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -4261,7 +4271,11 @@ function engravingTone(freq, {at = 0, dur = .14, vol = .04, type = "sine", from 
     gain.gain.setValueAtTime(.0001, t);
     gain.gain.exponentialRampToValueAtTime(vol, t + .012);
     gain.gain.exponentialRampToValueAtTime(.0001, t + dur);
-    osc.connect(gain).connect(ctx.destination);
+    if(cutoff){
+      const lp = ctx.createBiquadFilter();
+      lp.type = "lowpass"; lp.frequency.value = cutoff; lp.Q.value = .5;
+      osc.connect(lp).connect(gain).connect(ctx.destination);
+    }else osc.connect(gain).connect(ctx.destination);
     osc.start(t);
     osc.stop(t + dur + .03);
   }catch(_){}
@@ -4270,13 +4284,13 @@ function engravingTone(freq, {at = 0, dur = .14, vol = .04, type = "sine", from 
 /* Pinball-style "ding": a clean, quick-struck tone with one harmonic, short
    enough (about 0.24s) never to overlap the next one. The last letter gets a
    bigger, higher ding to land the finale. Notes climb C-D-E-G, finale on high C. */
-const ENGRAVING_DING_NOTES = [1046.5, 1174.7, 1318.5, 1568, 1760];
+const ENGRAVING_DING_NOTES = [880, 987.8, 1108.7, 1318.5, 1480];
 function engravingTing(index, finale = false){
   if(!ENGRAVING_DONE_CHIME) return;
-  const note = finale ? 2093 : (ENGRAVING_DING_NOTES[index] || 1568);
-  engravingTone(note, {dur:finale ? .42 : .24, vol:finale ? .075 : .06, type:"triangle", from:1, force:true});
-  engravingTone(note * 2, {dur:finale ? .2 : .1, vol:.014, from:1, force:true});
-  if(finale) engravingTone(note / 2, {dur:.3, vol:.03, from:1, force:true});
+  const note = finale ? 1760 : (ENGRAVING_DING_NOTES[index] || 1318.5);
+  // Warmer than before: a fourth lower, no bright octave overtone, top end rolled off.
+  engravingTone(note, {dur:finale ? .46 : .26, vol:finale ? .08 : .065, type:"triangle", from:1, force:true, cutoff:2600});
+  if(finale) engravingTone(note / 2, {dur:.36, vol:.035, from:1, force:true, cutoff:2600});
 }
 
 function engravingPlip(index){
@@ -4695,7 +4709,7 @@ function closeSummaryEngravingKeypad(editor, complete = false){
     editor._skipEngravingCelebration?.();
     return;
   }
-  const value = consultationEngravings.get(state.product) || "";
+  const value = consultationEngravings.get(ENGRAVING_KEY) || "";
   if(complete && value && dialog.open && engravingMotionOK()){
     celebrateSummaryEngraving(editor, value);
     return;
@@ -4705,7 +4719,7 @@ function closeSummaryEngravingKeypad(editor, complete = false){
 
 function shutSummaryEngravingKeypad(editor, celebrate){
   const dialog = editor.querySelector("#summaryEngravingKeypad");
-  const value = consultationEngravings.get(state.product) || "";
+  const value = consultationEngravings.get(ENGRAVING_KEY) || "";
   dialog.querySelectorAll("[data-engraving-slot]").forEach(cancelEngravingDrop);
   dialog.querySelector(":scope > .engr-fx")?.replaceChildren();
   dialog.querySelectorAll(".summary-engraving-flight,.summary-engraving-impact,.is-unlit").forEach(node => {
@@ -4768,7 +4782,7 @@ function applySummaryEngravingKey(editor, key, source){
     closeSummaryEngravingKeypad(editor, true);
     return;
   }
-  const value = consultationEngravings.get(state.product) || "";
+  const value = consultationEngravings.get(ENGRAVING_KEY) || "";
   const cursor = Number(editor.dataset.engravingCursor);
   if(key === "Backspace"){
     if(cursor > 0){
@@ -4794,7 +4808,7 @@ function typeSummaryEngraving(event){
   if(event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
   const editor = event.currentTarget;
   const dialog = editor.querySelector("#summaryEngravingKeypad");
-  const value = consultationEngravings.get(state.product) || "";
+  const value = consultationEngravings.get(ENGRAVING_KEY) || "";
   const characterKey = /^[a-z0-9]$/i.test(event.key);
   if(dialog.dataset.celebrating){
     event.preventDefault();
@@ -4844,7 +4858,7 @@ function summaryEngravingHtml(value){
         <span class="summary-engraving-label" id="summaryEngravingLabel">Lens engraving</span>
         <button class="summary-engraving-slots ${value ? "" : "is-empty"}" type="button" id="summaryEngravingSlots" aria-expanded="false"
           aria-haspopup="dialog" aria-controls="summaryEngravingKeypad" aria-labelledby="summaryEngravingLabel"
-          aria-describedby="summaryEngravingStatus" onclick="chooseSummaryEngravingSlot(event)"><span class="summary-engraving-add">Add name</span>${slots}</button>
+          aria-describedby="summaryEngravingStatus" onclick="chooseSummaryEngravingSlot(event)"><span class="summary-engraving-add">Complimentary<span class="summary-engraving-chevron" aria-hidden="true">›</span></span>${slots}</button>
       </div>
       <span class="summary-engraving-status" id="summaryEngravingStatus" role="status">${status}</span>
       <dialog class="summary-engraving-dialog" id="summaryEngravingKeypad" aria-label="Lens engraving"
@@ -5050,7 +5064,7 @@ function tsplLabelSpecLines(){
 function buildLensSummaryTSPL(){
   const p = selectedProduct();
   const hasFrame = framePrice !== null && Number(framePrice) > 0;
-  const engraving = consultationEngravings.get(p?.id) || "";
+  const engraving = consultationEngravings.get(ENGRAVING_KEY) || "";
   const cmd = [];
   cmd.push("SIZE 40 mm,60 mm");
   cmd.push("GAP 2 mm,0 mm");
@@ -5216,7 +5230,7 @@ function renderSummary(keepSummaryPhotoPickerOpen=false){
   state.screen = "summary";
   if(!keepSummaryPhotoPickerOpen) summaryPhotoColourOpen = false;
   const p = selectedProduct();
-  const engraving = consultationEngravings.get(p.id) || "";
+  const engraving = consultationEngravings.get(ENGRAVING_KEY) || "";
   const coatingText = p.priceMode === "matrix"
     ? coatingNames[state.coating]
     : (state.options.goldCoating ? "DuraVision Plus Gold" : "DuraVision Plus Platinum");
